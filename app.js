@@ -1,349 +1,380 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ABDULRAHMAN ALLAM PORTFOLIO INTERACTIVE LOGIC (app.js)
+   ───────────────────────────────────────────────────────────────────────────── */
+
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    initCustomCursor();
-    init3DParticles();
-    init3DTilt();
-    initScrollReveal();
+    initNavigation();
+    initStatsCounter();
+    initSkillFilters();
+    initProjectFilters();
+    initProjectModals();
+    initClipboardToast();
+    initContactForm();
 });
 
-/* ==========================================
-   1. THEME CONTROLLER
-   ========================================== */
-function initTheme() {
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    if (!themeToggleBtn) return;
-    
-    // Default to dark mode if no preference is saved
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    
-    themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-    });
-}
+/* 1. Mobile Navigation & Sticky Header */
+function initNavigation() {
+    const navbar = document.getElementById('navbar');
+    const navToggleBtn = document.getElementById('nav-toggle-btn');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-/* ==========================================
-   2. CUSTOM CURSOR
-   ========================================== */
-function initCustomCursor() {
-    const cursor = document.querySelector('.custom-cursor');
-    const dot = document.querySelector('.custom-cursor-dot');
-    
-    if (!cursor || !dot) return;
-
-    let mouseX = 0, mouseY = 0; // Actual mouse position
-    let cursorX = 0, cursorY = 0; // Lerped position for smooth lag
-    
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Immediate dot update
-        dot.style.left = `${mouseX}px`;
-        dot.style.top = `${mouseY}px`;
-    });
-    
-    // Custom cursor lagging circle
-    function animateCursor() {
-        const dx = mouseX - cursorX;
-        const dy = mouseY - cursorY;
-        
-        // Linear interpolation (lerp) for smooth lag
-        cursorX += dx * 0.15;
-        cursorY += dy * 0.15;
-        
-        cursor.style.left = `${cursorX}px`;
-        cursor.style.top = `${cursorY}px`;
-        
-        requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-    
-    // Add hover states for interactive elements
-    const interactiveElements = document.querySelectorAll('a, button, .project-card, .contact-card, .theme-toggle-btn');
-    interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.style.width = '40px';
-            cursor.style.height = '40px';
-            cursor.style.backgroundColor = 'rgba(var(--accent-rgb), 0.1)';
-            cursor.style.borderColor = 'transparent';
-        });
-        
-        el.addEventListener('mouseleave', () => {
-            cursor.style.width = '20px';
-            cursor.style.height = '20px';
-            cursor.style.backgroundColor = 'transparent';
-            cursor.style.borderColor = 'var(--accent)';
-        });
-    });
-}
-
-/* ==========================================
-   3. 3D PARTICLE NETWORK ENGINE
-   ========================================== */
-function init3DParticles() {
-    const canvas = document.getElementById('particle-canvas');
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    
-    let particles = [];
-    const particleCount = Math.min(60, Math.floor((width * height) / 25000)); // Adaptive particle count
-    const focalLength = 300; // Focal length for 3D projection
-    
-    let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    
-    // Rotation angles
-    let angleX = 0.001;
-    let angleY = 0.001;
-    
-    // Resize handler
-    window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    });
-    
-    window.addEventListener('mousemove', (e) => {
-        // Normalize mouse pos from -1 to 1 relative to center
-        mouse.targetX = (e.clientX - width / 2) / (width / 2);
-        mouse.targetY = (e.clientY - height / 2) / (height / 2);
-    });
-    
-    class Particle3D {
-        constructor() {
-            this.reset();
-        }
-        
-        reset() {
-            // Random point in a sphere
-            const u = Math.random();
-            const v = Math.random();
-            const theta = u * 2.0 * Math.PI;
-            const phi = Math.acos(2.0 * v - 1.0);
-            const r = 200 + Math.random() * 250; // Radius
-            
-            this.x = r * Math.sin(phi) * Math.cos(theta);
-            this.y = r * Math.sin(phi) * Math.sin(theta);
-            this.z = r * Math.cos(phi);
-            
-            this.baseSize = 1.5 + Math.random() * 2;
-        }
-        
-        rotateX(angle) {
-            const cos = Math.cos(angle);
-            const sin = Math.sin(angle);
-            const y1 = this.y * cos - this.z * sin;
-            const z1 = this.z * cos + this.y * sin;
-            this.y = y1;
-            this.z = z1;
-        }
-        
-        rotateY(angle) {
-            const cos = Math.cos(angle);
-            const sin = Math.sin(angle);
-            const x1 = this.x * cos - this.z * sin;
-            const z1 = this.z * cos + this.x * sin;
-            this.x = x1;
-            this.z = z1;
-        }
-        
-        project() {
-            // Perspective divide projection
-            // Make sure z is offset from camera
-            const zOffset = this.z + 500;
-            if (zOffset <= 0) return null;
-            
-            const scale = focalLength / zOffset;
-            const projX = this.x * scale + width / 2;
-            const projY = this.y * scale + height / 2;
-            const projSize = this.baseSize * scale;
-            
-            return {
-                x: projX,
-                y: projY,
-                size: projSize,
-                depth: zOffset // used for alpha mapping
-            };
-        }
-    }
-    
-    // Initialize particles
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle3D());
-    }
-    
-    function draw() {
-        ctx.clearRect(0, 0, width, height);
-        
-        // Interpolate mouse movement for smooth acceleration
-        mouse.x += (mouse.targetX - mouse.x) * 0.05;
-        mouse.y += (mouse.targetY - mouse.y) * 0.05;
-        
-        // Dynamically adjust rotation speed based on mouse
-        const currentAngleX = angleX + mouse.y * 0.005;
-        const currentAngleY = angleY + mouse.x * 0.005;
-        
-        const projectedParticles = [];
-        
-        // Rotate and project particles
-        particles.forEach(p => {
-            p.rotateX(currentAngleX);
-            p.rotateY(currentAngleY);
-            
-            // Add subtle drift based on scroll
-            p.y += Math.sin(Date.now() * 0.0005 + p.x) * 0.05;
-            
-            const proj = p.project();
-            if (proj && proj.x >= 0 && proj.x <= width && proj.y >= 0 && proj.y <= height) {
-                projectedParticles.push(proj);
-            }
-        });
-        
-        // Sort by depth for correct layered drawing (painters algorithm)
-        projectedParticles.sort((a, b) => b.depth - a.depth);
-        
-        // Fetch current B&W colors dynamically
-        const isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-        const colorBase = isLightTheme ? 0 : 255;
-        
-        // Draw connections
-        ctx.lineWidth = 0.5;
-        for (let i = 0; i < projectedParticles.length; i++) {
-            const p1 = projectedParticles[i];
-            
-            for (let j = i + 1; j < projectedParticles.length; j++) {
-                const p2 = projectedParticles[j];
-                
-                const dx = p1.x - p2.x;
-                const dy = p1.y - p2.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                
-                // Maximum distance to draw connection lines
-                const maxDist = 120;
-                if (dist < maxDist) {
-                    const depthFactor = 1 - (p1.depth + p2.depth) / 2000;
-                    const alpha = (1 - dist / maxDist) * 0.12 * Math.max(0, depthFactor);
-                    
-                    ctx.strokeStyle = `rgba(${colorBase}, ${colorBase}, ${colorBase}, ${alpha})`;
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.stroke();
-                }
-            }
-        }
-        
-        // Draw particles
-        projectedParticles.forEach(p => {
-            const depthFactor = 1 - p.depth / 1000;
-            const alpha = Math.max(0.1, depthFactor * 0.6);
-            ctx.fillStyle = `rgba(${colorBase}, ${colorBase}, ${colorBase}, ${alpha})`;
-            
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
-        });
-        
-        requestAnimationFrame(draw);
-    }
-    
-    draw();
-}
-
-/* ==========================================
-   4. 3D PROJECT CARD TILT ENGINE
-   ========================================== */
-function init3DTilt() {
-    const cards = document.querySelectorAll('.project-card');
-    
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            
-            // Mouse coordinates relative to card
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Set variables for highlight spotlight gradient in CSS
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-            
-            // Calculate 3D tilt
-            const width = rect.width;
-            const height = rect.height;
-            
-            // Normalize coordinates between -0.5 and 0.5
-            const xVal = (x / width) - 0.5;
-            const yVal = (y / height) - 0.5;
-            
-            // Calculate rotation degrees (up to 12 degrees rotation)
-            const rotX = -(yVal * 12).toFixed(2);
-            const rotY = (xVal * 12).toFixed(2);
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            // Smoothly reset transformations
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
-    });
-}
-
-/* ==========================================
-   5. SCROLL REVEAL (INTERSECTION OBSERVER)
-   ========================================== */
-function initScrollReveal() {
-    const reveals = document.querySelectorAll('.reveal');
-    
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15
-    };
-    
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                // Unobserve once revealed
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-    
-    reveals.forEach((el, index) => {
-        // Stagger transitions slightly
-        el.style.transitionDelay = `${(index % 3) * 0.1}s`;
-        observer.observe(el);
-    });
-    
-    // Add scroll tracking to update active navigation item
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('nav a');
-    
+    // Sticky navbar glass shadow on scroll
     window.addEventListener('scroll', () => {
-        let currentSectionId = '';
-        
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Active link highlighting based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const scrollPosition = window.scrollY + 200;
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= sectionTop - 150) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+            const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                if (correspondingLink) {
+                    correspondingLink.classList.add('active');
+                }
             }
         });
     });
+
+    // Mobile nav toggle
+    if (navToggleBtn && navMenu) {
+        navToggleBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = navToggleBtn.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+    }
+
+    // Close mobile nav on link click
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navMenu) {
+                navMenu.classList.remove('active');
+                const icon = navToggleBtn.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            }
+        });
+    });
+}
+
+/* 2. Key Metrics Counter Animation */
+function initStatsCounter() {
+    const statCards = document.querySelectorAll('.stat-card');
+    let animated = false;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+                animated = true;
+                const numbers = document.querySelectorAll('.stat-number');
+                numbers.forEach(num => {
+                    const target = parseInt(num.getAttribute('data-target'), 10);
+                    let current = 0;
+                    const duration = 1500; // ms
+                    const stepTime = Math.abs(Math.floor(duration / target));
+
+                    const timer = setInterval(() => {
+                        current += 1;
+                        num.textContent = current;
+                        if (current >= target) {
+                            num.textContent = target;
+                            clearInterval(timer);
+                        }
+                    }, Math.max(stepTime, 30));
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.getElementById('about');
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+}
+
+/* 3. Skill Tabs Filter */
+function initSkillFilters() {
+    const tabBtns = document.querySelectorAll('.skill-tab-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.getAttribute('data-category');
+
+            skillCards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        });
+    });
+}
+
+/* 4. Project Category Filter */
+function initProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.getAttribute('data-filter');
+
+            projectCards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (filter === 'all' || cardCat === filter) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 200);
+                }
+            });
+        });
+    });
+}
+
+/* 5. Project Detail Modal Overlay */
+const projectDetailsData = {
+    'modal-aru-smart': {
+        title: 'ARU Smart Home Automation',
+        subtitle: 'ARU Group · Google Play App',
+        image: 'assets/ARU Smark.png',
+        storeLink: 'https://play.google.com/store/apps/details?id=com.arugroups.smartHome&hl=en_US',
+        storeText: 'Google Play Listing',
+        storeIcon: 'fa-brands fa-google-play',
+        description: 'ARU Smart is a complete cross-platform smart home automation platform designed for seamless multi-property device control, scene creation, and real-time sensor state monitoring.',
+        bullets: [
+            'Architected mobile codebase from scratch using Flutter & Clean Architecture principles.',
+            'Engineered native Android Bluetooth Low Energy (BLE) integration without third-party bridge libraries to achieve instant hardware pairing & sub-100ms response times.',
+            'Integrated Socket.io real-time pipelines & REST APIs for live telemetry data and multi-device state synchronization across hundreds of hardware modules per property.',
+            'Led technical performance reviews and hardware interface testing with cross-functional IoT firmware teams.'
+        ],
+        tech: ['Flutter', 'Dart', 'Native BLE (Java/Kotlin)', 'Socket.io', 'REST API', 'IoT Architecture']
+    },
+    'modal-elaraby-system': {
+        title: 'ELARABY Enterprise Reporting System',
+        subtitle: 'ELARABY Group · Corporate Award Winner (2nd Place)',
+        image: 'assets/elaraby_reporting.png',
+        storeLink: 'https://www.canva.com/design/DAGgejxpG1c/e0A3yvRKSstPEjActU0bfg/view',
+        storeText: 'View Canva Deck Presentation',
+        storeIcon: 'fa-solid fa-file-powerpoint',
+        description: 'An industrial enterprise mobile reporting platform built during ELARABY Group internship to digitize manual factory floor fault reports and spare-part retrieval lifecycles.',
+        bullets: [
+            '🏆 Awarded 2nd Place out of all corporate intern submissions in Media / Featured Category for measurable business impact.',
+            'Eliminated 867–1,483 EGP in daily operational paper losses (316,000–540,000 EGP per year).',
+            'Accelerated multi-department workflow velocity by reducing per-report processing time from 5–10 minutes down to a single digital submission.',
+            'Centralized breakdown lifecycles (fault submission, multi-tier manager approvals, spare-part coordination, resolution) into a unified Flutter and Supabase platform, saving up to 6 hours daily manual entry.'
+        ],
+        tech: ['Flutter', 'Supabase', 'PostgreSQL', 'Real-Time Workflows', 'Multi-Tier Approvals']
+    },
+    'modal-doctor-online': {
+        title: 'Doctor Online Healthcare Marketplace',
+        subtitle: 'Upwork Freelance · Google Play App',
+        image: 'assets/doctor.png',
+        storeLink: 'https://play.google.com/store/apps/details?id=com.banna.doctoronline',
+        storeText: 'Google Play Store',
+        storeIcon: 'fa-brands fa-google-play',
+        description: 'A comprehensive healthcare marketplace app connecting patients with medical specialists for remote consultations across 4 medical disciplines.',
+        bullets: [
+            'Implemented Firebase real-time data synchronization for consultation scheduling and live doctor status.',
+            'Integrated In-App Purchase (IAP) payment checkout pipeline for digital consultation bookings.',
+            'Built intuitive UI for patient medical history uploads, prescription viewing, and consultation ratings.'
+        ],
+        tech: ['Flutter', 'Firebase Realtime', 'In-App Purchase', 'Healthcare UX']
+    },
+    'modal-el-herafyeen': {
+        title: 'El Herafyeen Automotive Service Network',
+        subtitle: 'Upwork Freelance · Google Play App',
+        image: 'assets/elherfayen.png',
+        storeLink: 'https://play.google.com/store/apps/details?id=com.elherafyeen.elherafyeen',
+        storeText: 'Google Play Store',
+        storeIcon: 'fa-brands fa-google-play',
+        description: 'Automotive service marketplace enabling vehicle drivers in emergency situations to discover nearby towing, repair centers, and car shipping providers.',
+        bullets: [
+            'Configured real-time GPS geolocation and dynamic Google Maps marker clustering for nearby service providers.',
+            'Built emergency roadside dispatch request flow with live provider distance tracking.',
+            'Implemented service center catalog, booking schedules, and user review ratings.'
+        ],
+        tech: ['Flutter', 'Google Maps SDK', 'Geolocator API', 'GPS Dispatch']
+    },
+    'modal-safir-chat': {
+        title: 'Safir Chat Instant Messenger',
+        subtitle: 'Upwork Freelance · iOS App Store App',
+        image: 'assets/chat.png',
+        storeLink: 'https://apps.apple.com/eg/app/safir-chat/id6754294350',
+        storeText: 'Apple App Store',
+        storeIcon: 'fa-brands fa-apple',
+        description: 'A sleek, real-time messaging application delivering instant message routing, media attachments, and background push notifications.',
+        bullets: [
+            'Designed reactive Supabase backend architecture with real-time socket subscriptions for sub-second chat updates.',
+            'Configured Firebase Cloud Messaging (FCM) and Apple Push Notification Service (APNs) for instant offline alerts.',
+            'Implemented message delivery receipts (sent, delivered, read) and media caching.'
+        ],
+        tech: ['Flutter', 'Supabase Realtime', 'FCM Push Notifications', 'APNs']
+    },
+    'modal-commute-travel': {
+        title: 'Commute Travel Mobility Platform',
+        subtitle: 'Upwork Freelance · iOS App Store App',
+        image: 'assets/comuute_travel.png',
+        storeLink: 'https://apps.apple.com/eg/app/commute-travel/id6783740562',
+        storeText: 'Apple App Store',
+        storeIcon: 'fa-brands fa-apple',
+        description: 'A ride-sharing mobility platform connecting passengers and drivers with trip booking, live status tracking, and a dual-rating trust system.',
+        bullets: [
+            'Built OTP-verified phone authentication & driver/vehicle document verification workflow.',
+            'Engineered real-time trip lifecycle management (booking, driver dispatch, live location pickup, trip completion).',
+            'Implemented dual-rating trust scoring for drivers and riders.'
+        ],
+        tech: ['Flutter', 'OTP Verification', 'Live Location Tracking', 'Dual-Rating System']
+    },
+    'modal-loop-market': {
+        title: 'Loop Market Peer-to-Peer E-Commerce',
+        subtitle: 'Upwork Freelance · iOS App Store App',
+        image: 'assets/loog_market.png',
+        storeLink: 'https://apps.apple.com/eg/app/loop-market/id6779143704',
+        storeText: 'Apple App Store',
+        storeIcon: 'fa-brands fa-apple',
+        description: 'A community marketplace app for buying and selling local pre-owned goods with direct buyer-seller live chat and seller trust scoring.',
+        bullets: [
+            'Built real-time buyer-seller in-app chat with image attachment sharing.',
+            'Configured faceted product search, location-based filtering, and category navigation.',
+            'Implemented user reporting, item flagging, and trust rating system.'
+        ],
+        tech: ['Flutter', 'In-App Chat', 'Faceted Search', 'E-Commerce UX']
+    }
+};
+
+function initProjectModals() {
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalBody = document.getElementById('modal-body');
+    const detailBtns = document.querySelectorAll('.btn-details');
+
+    detailBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const modalId = btn.getAttribute('data-modal');
+            const data = projectDetailsData[modalId];
+
+            if (data) {
+                modalBody.innerHTML = `
+                    <h2 class="modal-title">${data.title}</h2>
+                    <div class="modal-subtitle">${data.subtitle}</div>
+                    <img src="${data.image}" alt="${data.title}" class="modal-img">
+                    <p class="modal-text">${data.description}</p>
+                    <h3 class="modal-section-title">Key Architectural Highlights</h3>
+                    <ul class="modal-bullets">
+                        ${data.bullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                    <div class="project-tech" style="margin-bottom: 1.5rem;">
+                        ${data.tech.map(t => `<span>${t}</span>`).join('')}
+                    </div>
+                    <a href="${data.storeLink}" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                        <i class="${data.storeIcon}"></i> Open ${data.storeText}
+                    </a>
+                `;
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', closeModal);
+    }
+
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+}
+
+/* 6. Copy Email Clipboard Toast Notification */
+function initClipboardToast() {
+    const copyBtn = document.getElementById('btn-hero-copy-email');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            const email = 'abdelrhmnallam@gmail.com';
+            navigator.clipboard.writeText(email).then(() => {
+                showToast('Email address copied to clipboard!');
+            }).catch(err => {
+                showToast('Email: abdelrhmnallam@gmail.com');
+            });
+        });
+    }
+
+    window.showToast = function(msg) {
+        if (toast && toastMessage) {
+            toastMessage.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    };
+}
+
+/* 7. Contact Form Feedback */
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('form-name');
+            const emailInput = document.getElementById('form-email');
+            const messageInput = document.getElementById('form-message');
+
+            if (nameInput.value && emailInput.value && messageInput.value) {
+                showToast(`Thank you ${nameInput.value}! Message sent successfully.`);
+                form.reset();
+            }
+        });
+    }
 }
