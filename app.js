@@ -57,10 +57,10 @@ function initMagicCanvas() {
     const particles = [];
     const particleCount = Math.min(Math.floor(width / 20), 75);
     const colors = [
-        'rgba(56, 189, 248, ',   // Lumos Cyan
-        'rgba(168, 85, 247, ',  // Astral Purple
-        'rgba(52, 211, 153, ',  // Emerald Green
-        'rgba(251, 191, 36, '   // Starlight Gold
+        'rgba(56, 189, 248, ',   // Lumos Sapphire Blue
+        'rgba(200, 111, 52, ',   // Antique Bronze Gold
+        'rgba(251, 191, 36, ',   // Starlight Amber
+        'rgba(43, 83, 132, '     // Deep Sapphire Blue
     ];
 
     for (let i = 0; i < particleCount; i++) {
