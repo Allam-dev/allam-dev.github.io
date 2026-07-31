@@ -55,7 +55,8 @@ function initMagicCanvas() {
     });
 
     const particles = [];
-    const particleCount = Math.min(Math.floor(width / 20), 75);
+    const isMobile = width <= 768;
+    const particleCount = Math.min(Math.floor(width / (isMobile ? 25 : 20)), isMobile ? 35 : 75);
     const colors = [
         'rgba(56, 189, 248, ',   // Lumos Sapphire Blue
         'rgba(200, 111, 52, ',   // Antique Bronze Gold
@@ -110,7 +111,52 @@ function initNavigation() {
     const navbar = document.getElementById('navbar');
     const navToggleBtn = document.getElementById('nav-toggle-btn');
     const navMenu = document.getElementById('nav-menu');
+    const navBackdrop = document.getElementById('nav-backdrop');
     const navLinks = document.querySelectorAll('.nav-link');
+
+    function openMenu() {
+        if (navMenu) navMenu.classList.add('active');
+        if (navBackdrop) navBackdrop.classList.add('active');
+        if (navToggleBtn) {
+            const icon = navToggleBtn.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-xmark';
+        }
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        if (navMenu) navMenu.classList.remove('active');
+        if (navBackdrop) navBackdrop.classList.remove('active');
+        if (navToggleBtn) {
+            const icon = navToggleBtn.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-bars';
+        }
+        document.body.style.overflow = '';
+    }
+
+    if (navToggleBtn && navMenu) {
+        navToggleBtn.addEventListener('click', () => {
+            if (navMenu.classList.contains('active')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+    }
+
+    if (navBackdrop) {
+        navBackdrop.addEventListener('click', closeMenu);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu && navMenu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
 
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -133,28 +179,6 @@ function initNavigation() {
                 if (correspondingLink) {
                     correspondingLink.classList.add('active');
                 }
-            }
-        });
-    });
-
-    if (navToggleBtn && navMenu) {
-        navToggleBtn.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            const icon = navToggleBtn.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.className = 'fa-solid fa-xmark';
-            } else {
-                icon.className = 'fa-solid fa-bars';
-            }
-        });
-    }
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (navMenu) {
-                navMenu.classList.remove('active');
-                const icon = navToggleBtn.querySelector('i');
-                if (icon) icon.className = 'fa-solid fa-bars';
             }
         });
     });
