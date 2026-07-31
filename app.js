@@ -1,8 +1,10 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ABDULRAHMAN ALLAM PORTFOLIO INTERACTIVE LOGIC (app.js)
+   AUTHENTIC HOGWARTS MAGICAL INTERACTIVE LOGIC (app.js)
    ───────────────────────────────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initLumosCursor();
+    initMagicCanvas();
     initNavigation();
     initStatsCounter();
     initSkillFilters();
@@ -12,14 +14,104 @@ document.addEventListener('DOMContentLoaded', () => {
     initContactForm();
 });
 
-/* 1. Mobile Navigation & Sticky Header */
+/* 0. Lumos Cursor Follower Glow */
+function initLumosCursor() {
+    const cursor = document.getElementById('lumos-cursor');
+    if (!cursor) return;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    function render() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = `${cursorX}px`;
+        cursor.style.top = `${cursorY}px`;
+        requestAnimationFrame(render);
+    }
+
+    render();
+}
+
+/* 1. HTML5 Magic Canvas Lumos Particles Engine */
+function initMagicCanvas() {
+    const canvas = document.getElementById('magic-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const particleCount = Math.min(Math.floor(width / 20), 75);
+    const colors = [
+        'rgba(56, 189, 248, ',   // Lumos Cyan
+        'rgba(168, 85, 247, ',  // Astral Purple
+        'rgba(52, 211, 153, ',  // Emerald Green
+        'rgba(251, 191, 36, '   // Starlight Gold
+    ];
+
+    for (let i = 0; i < particleCount; i++) {
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2.2 + 0.6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random() * 0.8 + 0.2,
+            speedY: -(Math.random() * 0.5 + 0.2),
+            speedX: (Math.random() - 0.5) * 0.35,
+            pulse: Math.random() * 0.02 + 0.005
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.alpha += Math.sin(Date.now() * 0.002) * 0.005;
+
+            if (p.y < -10) {
+                p.y = height + 10;
+                p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color + Math.max(0, Math.min(1, p.alpha)) + ')';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = '#38bdf8';
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+/* 2. Mobile Navigation & Sticky Header */
 function initNavigation() {
     const navbar = document.getElementById('navbar');
     const navToggleBtn = document.getElementById('nav-toggle-btn');
     const navMenu = document.getElementById('nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    // Sticky navbar glass shadow on scroll
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
@@ -27,7 +119,6 @@ function initNavigation() {
             navbar.classList.remove('scrolled');
         }
 
-        // Active link highlighting based on scroll position
         const sections = document.querySelectorAll('section[id]');
         const scrollPosition = window.scrollY + 200;
 
@@ -46,7 +137,6 @@ function initNavigation() {
         });
     });
 
-    // Mobile nav toggle
     if (navToggleBtn && navMenu) {
         navToggleBtn.addEventListener('click', () => {
             navMenu.classList.toggle('active');
@@ -59,7 +149,6 @@ function initNavigation() {
         });
     }
 
-    // Close mobile nav on link click
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             if (navMenu) {
@@ -71,9 +160,8 @@ function initNavigation() {
     });
 }
 
-/* 2. Key Metrics Counter Animation */
+/* 3. Key Metrics Counter Animation */
 function initStatsCounter() {
-    const statCards = document.querySelectorAll('.stat-card');
     let animated = false;
 
     const observer = new IntersectionObserver((entries) => {
@@ -84,7 +172,7 @@ function initStatsCounter() {
                 numbers.forEach(num => {
                     const target = parseInt(num.getAttribute('data-target'), 10);
                     let current = 0;
-                    const duration = 1500; // ms
+                    const duration = 1500;
                     const stepTime = Math.abs(Math.floor(duration / target));
 
                     const timer = setInterval(() => {
@@ -106,7 +194,7 @@ function initStatsCounter() {
     }
 }
 
-/* 3. Skill Tabs Filter */
+/* 4. Skill Tabs Filter */
 function initSkillFilters() {
     const tabBtns = document.querySelectorAll('.skill-tab-btn');
     const skillCards = document.querySelectorAll('.skill-card');
@@ -132,7 +220,7 @@ function initSkillFilters() {
     });
 }
 
-/* 4. Project Category Filter */
+/* 5. Project Category Filter */
 function initProjectFilters() {
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
@@ -164,11 +252,11 @@ function initProjectFilters() {
     });
 }
 
-/* 5. Project Detail Modal Overlay */
+/* 6. Project Detail Modal Overlay */
 const projectDetailsData = {
     'modal-aru-smart': {
         title: 'ARU Smart Home Automation',
-        subtitle: 'ARU Group · Google Play App',
+        subtitle: 'ARU Group Guild · Google Play App Artifact',
         image: 'assets/ARU Smark.png',
         storeLink: 'https://play.google.com/store/apps/details?id=com.arugroups.smartHome&hl=en_US',
         storeText: 'Google Play Listing',
@@ -183,11 +271,11 @@ const projectDetailsData = {
         tech: ['Flutter', 'Dart', 'Native BLE (Java/Kotlin)', 'Socket.io', 'REST API', 'IoT Architecture']
     },
     'modal-elaraby-system': {
-        title: 'ELARABY Enterprise Reporting System',
+        title: 'ELARABY Enterprise Industrial Platform',
         subtitle: 'ELARABY Group · Corporate Award Winner (2nd Place)',
         image: 'assets/elaraby_reporting.png',
         storeLink: 'https://www.canva.com/design/DAGgejxpG1c/e0A3yvRKSstPEjActU0bfg/view',
-        storeText: 'View Canva Deck Presentation',
+        storeText: 'View Canva Presentation Deck',
         storeIcon: 'fa-solid fa-file-powerpoint',
         description: 'An industrial enterprise mobile reporting platform built during ELARABY Group internship to digitize manual factory floor fault reports and spare-part retrieval lifecycles.',
         bullets: [
@@ -199,8 +287,8 @@ const projectDetailsData = {
         tech: ['Flutter', 'Supabase', 'PostgreSQL', 'Real-Time Workflows', 'Multi-Tier Approvals']
     },
     'modal-doctor-online': {
-        title: 'Doctor Online Healthcare Marketplace',
-        subtitle: 'Upwork Freelance · Google Play App',
+        title: 'Doctor Online Healer Marketplace',
+        subtitle: 'Upwork Freelance Guild · Google Play App Artifact',
         image: 'assets/doctor.png',
         storeLink: 'https://play.google.com/store/apps/details?id=com.banna.doctoronline',
         storeText: 'Google Play Store',
@@ -215,7 +303,7 @@ const projectDetailsData = {
     },
     'modal-el-herafyeen': {
         title: 'El Herafyeen Automotive Service Network',
-        subtitle: 'Upwork Freelance · Google Play App',
+        subtitle: 'Upwork Freelance Guild · Google Play App Artifact',
         image: 'assets/elherfayen.png',
         storeLink: 'https://play.google.com/store/apps/details?id=com.elherafyeen.elherafyeen',
         storeText: 'Google Play Store',
@@ -230,7 +318,7 @@ const projectDetailsData = {
     },
     'modal-safir-chat': {
         title: 'Safir Chat Instant Messenger',
-        subtitle: 'Upwork Freelance · iOS App Store App',
+        subtitle: 'Upwork Freelance Guild · iOS App Store Artifact',
         image: 'assets/chat.png',
         storeLink: 'https://apps.apple.com/eg/app/safir-chat/id6754294350',
         storeText: 'Apple App Store',
@@ -245,7 +333,7 @@ const projectDetailsData = {
     },
     'modal-commute-travel': {
         title: 'Commute Travel Mobility Platform',
-        subtitle: 'Upwork Freelance · iOS App Store App',
+        subtitle: 'Upwork Freelance Guild · iOS App Store Artifact',
         image: 'assets/comuute_travel.png',
         storeLink: 'https://apps.apple.com/eg/app/commute-travel/id6783740562',
         storeText: 'Apple App Store',
@@ -260,7 +348,7 @@ const projectDetailsData = {
     },
     'modal-loop-market': {
         title: 'Loop Market Peer-to-Peer E-Commerce',
-        subtitle: 'Upwork Freelance · iOS App Store App',
+        subtitle: 'Upwork Freelance Guild · iOS App Store Artifact',
         image: 'assets/loog_market.png',
         storeLink: 'https://apps.apple.com/eg/app/loop-market/id6779143704',
         storeText: 'Apple App Store',
@@ -292,7 +380,7 @@ function initProjectModals() {
                     <div class="modal-subtitle">${data.subtitle}</div>
                     <img src="${data.image}" alt="${data.title}" class="modal-img">
                     <p class="modal-text">${data.description}</p>
-                    <h3 class="modal-section-title">Key Architectural Highlights</h3>
+                    <h3 class="modal-section-title">✦ Key Architectural Incantations</h3>
                     <ul class="modal-bullets">
                         ${data.bullets.map(b => `<li>${b}</li>`).join('')}
                     </ul>
@@ -333,7 +421,7 @@ function initProjectModals() {
     }
 }
 
-/* 6. Copy Email Clipboard Toast Notification */
+/* 7. Copy Email Clipboard Toast Notification */
 function initClipboardToast() {
     const copyBtn = document.getElementById('btn-hero-copy-email');
     const toast = document.getElementById('toast');
@@ -343,7 +431,7 @@ function initClipboardToast() {
         copyBtn.addEventListener('click', () => {
             const email = 'abdelrhmnallam@gmail.com';
             navigator.clipboard.writeText(email).then(() => {
-                showToast('Email address copied to clipboard!');
+                showToast('Accio Email! Copied to clipboard 🪄');
             }).catch(err => {
                 showToast('Email: abdelrhmnallam@gmail.com');
             });
@@ -356,24 +444,33 @@ function initClipboardToast() {
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-            }, 3000);
+            }, 3500);
         }
     };
 }
 
-/* 7. Contact Form Feedback */
+/* 8. Direct Contact Email Dispatcher (Working Mailto + Formspree fallback) */
 function initContactForm() {
     const form = document.getElementById('contact-form');
     if (form) {
         form.addEventListener('submit', (e) => {
-            e.preventDefault();
             const nameInput = document.getElementById('form-name');
             const emailInput = document.getElementById('form-email');
             const messageInput = document.getElementById('form-message');
 
-            if (nameInput.value && emailInput.value && messageInput.value) {
-                showToast(`Thank you ${nameInput.value}! Message sent successfully.`);
-                form.reset();
+            const name = nameInput ? nameInput.value : '';
+            const email = emailInput ? emailInput.value : '';
+            const message = messageInput ? messageInput.value : '';
+
+            if (name && email && message) {
+                // Construct direct mailto URI so it launches the user's email client directly to abdelrhmnallam@gmail.com!
+                const mailtoUrl = `mailto:abdelrhmnallam@gmail.com?subject=${encodeURIComponent(`Owl Post from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${message}`)}`;
+                
+                showToast(`Accio Owl! Opening mail client for ${name}... 🦉`);
+                
+                setTimeout(() => {
+                    window.location.href = mailtoUrl;
+                }, 800);
             }
         });
     }
