@@ -913,6 +913,28 @@ function initUIControls(state, stationsData) {
     if (btnCopyEmail) btnCopyEmail.addEventListener('click', copyEmailHandler);
     if (btnCopyEmail2) btnCopyEmail2.addEventListener('click', copyEmailHandler);
 
+    // Technical Expertise Matrix Skill Filtering
+    const skillPills = document.querySelectorAll('.skill-pill');
+    const skillCards = document.querySelectorAll('.sci-skill-card');
+
+    skillPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            const cat = pill.getAttribute('data-cat');
+
+            skillPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            skillCards.forEach(card => {
+                const cardCat = card.getAttribute('data-cat');
+                if (cat === 'all' || cardCat === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
     // Landscape Mode Request Button
     const btnLandscape = document.getElementById('btn-force-landscape');
     if (btnLandscape) {
@@ -928,22 +950,52 @@ function initUIControls(state, stationsData) {
         });
     }
 
-    // Deep Space Signal Contact Form
+    // Deep Space Signal Contact Form (FormSubmit AJAX Integration)
     const contactForm = document.getElementById('sci-contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('btn-submit-contact');
+            const nameVal = document.getElementById('sci-name')?.value || '';
+            const emailVal = document.getElementById('sci-email')?.value || '';
+            const messageVal = document.getElementById('sci-message')?.value || '';
+
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> TRANSMITTING...';
-                setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> TRANSMITTING SIGNAL...';
+            }
+
+            fetch('https://formsubmit.co/ajax/abdelrhmnallam@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: nameVal,
+                    email: emailVal,
+                    message: messageVal,
+                    _subject: `🚀 Portfolio Signal Transmission from ${nameVal}`,
+                    _template: 'table'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> TRANSMIT SIGNAL NOW';
-                    contactForm.reset();
-                    showToast('Transmission received! Will respond shortly 📡');
-                }, 800);
-            }
+                }
+                contactForm.reset();
+                showToast('Signal transmitted successfully to abdelrhmnallam@gmail.com! 📡');
+            })
+            .catch(err => {
+                console.error('Contact form submission error:', err);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> TRANSMIT SIGNAL NOW';
+                }
+                showToast('Transmission failed. Please email abdelrhmnallam@gmail.com directly. ⚠️');
+            });
         });
     }
 }
