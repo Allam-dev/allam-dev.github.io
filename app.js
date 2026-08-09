@@ -900,14 +900,28 @@ function initUIControls(state, stationsData) {
         });
     }
 
-    // Dock Button Trigger
+    // Dock Button & Prompt Trigger (Opens planet modal on tap/click)
+    const triggerDockAction = (e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        const targetSt = state.nearestStation || state.closestStation || stationsData[0];
+        if (targetSt) {
+            dockAtStation(targetSt, state);
+        }
+    };
+
     const btnDock = document.getElementById('btn-dock-trigger');
+    const promptDock = document.getElementById('docking-prompt');
+
     if (btnDock) {
-        btnDock.addEventListener('click', () => {
-            if (state.nearestStation) {
-                dockAtStation(state.nearestStation, state);
-            }
-        });
+        btnDock.addEventListener('click', triggerDockAction);
+        btnDock.addEventListener('touchend', triggerDockAction);
+    }
+    if (promptDock) {
+        promptDock.addEventListener('click', triggerDockAction);
+        promptDock.addEventListener('touchend', triggerDockAction);
     }
 
     // Modal Close Trigger
@@ -1053,7 +1067,8 @@ function updateHUDAndRadar(state, shipGroup, stationsData) {
         }
     });
 
-    state.nearestStation = (minDistance < 90) ? closestSt : null;
+    state.closestStation = closestSt;
+    state.nearestStation = (minDistance < 150) ? closestSt : null;
 
     if (targetNameEl && closestSt) {
         targetNameEl.textContent = closestSt.name;
