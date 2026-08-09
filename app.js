@@ -883,7 +883,20 @@ function initUIControls(state, stationsData) {
         btnFlightToggle.addEventListener('click', () => {
             const isActive = flightControlsEl.classList.toggle('active');
             btnFlightToggle.classList.toggle('active', isActive);
-            showToast(isActive ? 'Touch flight controls enabled 🎮' : 'Touch flight controls hidden 👁️');
+
+            if (isActive) {
+                document.body.classList.add('flight-mode-active');
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+                showToast('Flight Controls Enabled 🎮 (Rotate to Landscape)');
+            } else {
+                document.body.classList.remove('flight-mode-active');
+                if (screen.orientation && screen.orientation.unlock) {
+                    screen.orientation.unlock().catch(() => {});
+                }
+                showToast('Flight Controls Hidden 👁️');
+            }
         });
     }
 
@@ -1049,7 +1062,14 @@ function updateHUDAndRadar(state, shipGroup, stationsData) {
 
     // Docking Prompt Popup
     if (state.nearestStation && !state.dockedStation) {
-        if (promptStationName) promptStationName.textContent = `${state.nearestStation.name} PLANET`;
+        const isMobile = window.innerWidth <= 768;
+        if (promptStationName) {
+            promptStationName.textContent = isMobile ? state.nearestStation.name : `${state.nearestStation.name} PLANET`;
+        }
+        const dockBtnLabel = document.getElementById('btn-dock-label');
+        if (dockBtnLabel) {
+            dockBtnLabel.textContent = isMobile ? 'DOCK' : 'DOCK & ACCESS DATA [F]';
+        }
         if (dockingPrompt) dockingPrompt.classList.add('active');
     } else {
         if (dockingPrompt) dockingPrompt.classList.remove('active');
