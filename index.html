@@ -37,41 +37,65 @@
 
     <!-- Cockpit HUD Overlay -->
     <div id="hud-overlay" class="hud-container">
-        <!-- Top Flight Navigation Bar -->
-        <header class="hud-header" id="hud-header">
-            <div class="hud-brand">
-                <span class="callsign-badge"><i class="fa-solid fa-plane-up"></i> STARFIGHTER-01</span>
-                <a href="#" class="hud-logo" id="hud-logo-link">allam<span>.dev</span></a>
-            </div>
+        <!-- Top Flight Navigation Group -->
+        <div class="hud-top-group">
+            <header class="hud-header" id="hud-header">
+                <div class="hud-brand">
+                    <span class="callsign-badge"><i class="fa-solid fa-plane-up"></i> STARFIGHTER-01</span>
+                    <a href="#" class="hud-logo" id="hud-logo-link">allam<span>.dev</span></a>
+                </div>
 
-            <!-- Quick Teleport / Warp Drive Navigation -->
-            <nav class="hud-warp-nav" id="warp-nav">
-                <button class="warp-btn active" data-station="command" id="btn-warp-command" title="Warp to Command Hub">
+                <!-- Quick Teleport / Warp Drive Navigation -->
+                <nav class="hud-warp-nav" id="warp-nav">
+                    <button class="warp-btn active" data-station="command" id="btn-warp-command" title="Warp to Command Hub">
+                        <i class="fa-solid fa-compass"></i> Command Hub
+                    </button>
+                    <button class="warp-btn" data-station="skills" id="btn-warp-skills" title="Warp to Skills Matrix">
+                        <i class="fa-solid fa-microchip"></i> Skills Matrix
+                    </button>
+                    <button class="warp-btn" data-station="hangar" id="btn-warp-hangar" title="Warp to App Hangar">
+                        <i class="fa-solid fa-rocket"></i> App Hangar
+                    </button>
+                    <button class="warp-btn" data-station="timeline" id="btn-warp-timeline" title="Warp to Experience Orbit">
+                        <i class="fa-solid fa-timeline"></i> Experience
+                    </button>
+                    <button class="warp-btn highlight" data-station="signal" id="btn-warp-signal" title="Warp to Deep Space Signal">
+                        <i class="fa-solid fa-satellite-dish"></i> Contact
+                    </button>
+                </nav>
+
+                <div class="hud-actions">
+                    <button class="hud-icon-btn flight-mode-btn" id="toggle-flight-hud" title="Toggle Touch Flight Controls">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </button>
+                    <button class="hud-icon-btn" id="toggle-camera-btn" title="Switch Camera (Chase / Orbit)">
+                        <i class="fa-solid fa-video" id="camera-icon"></i>
+                    </button>
+                    <button class="hud-icon-btn mobile-menu-btn" id="hud-menu-toggle" aria-label="Toggle Navigation Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Mobile Quick Station Warp Bar (Clean 1-Tap Navigation for Mobile) -->
+            <nav class="mobile-quick-warp" id="mobile-quick-warp">
+                <button class="m-warp-btn active" data-station="command" title="Warp to Command Hub">
                     <i class="fa-solid fa-compass"></i> Command Hub
                 </button>
-                <button class="warp-btn" data-station="skills" id="btn-warp-skills" title="Warp to Skills Matrix">
+                <button class="m-warp-btn" data-station="skills" title="Warp to Skills Matrix">
                     <i class="fa-solid fa-microchip"></i> Skills Matrix
                 </button>
-                <button class="warp-btn" data-station="hangar" id="btn-warp-hangar" title="Warp to App Hangar">
+                <button class="m-warp-btn" data-station="hangar" title="Warp to App Hangar">
                     <i class="fa-solid fa-rocket"></i> App Hangar
                 </button>
-                <button class="warp-btn" data-station="timeline" id="btn-warp-timeline" title="Warp to Experience Orbit">
+                <button class="m-warp-btn" data-station="timeline" title="Warp to Experience Orbit">
                     <i class="fa-solid fa-timeline"></i> Experience
                 </button>
-                <button class="warp-btn highlight" data-station="signal" id="btn-warp-signal" title="Warp to Deep Space Signal">
+                <button class="m-warp-btn highlight" data-station="signal" title="Warp to Contact">
                     <i class="fa-solid fa-satellite-dish"></i> Contact
                 </button>
             </nav>
-
-            <div class="hud-actions">
-                <button class="hud-icon-btn" id="toggle-camera-btn" title="Switch Camera (Chase / Orbit)">
-                    <i class="fa-solid fa-video" id="camera-icon"></i>
-                </button>
-                <button class="hud-icon-btn mobile-menu-btn" id="hud-menu-toggle" aria-label="Toggle Navigation Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </header>
+        </div>
 
         <!-- Spatial Radar Minimap (Top Right Corner) -->
         <div class="hud-radar" id="hud-radar">
@@ -579,21 +603,6 @@
     <!-- Toast Notification -->
     <div class="toast" id="toast">
         <span id="toast-message">Copied to clipboard</span>
-    </div>
-
-    <!-- Mobile Landscape Orientation Request Prompt Overlay -->
-    <div id="landscape-prompt" class="landscape-prompt-overlay">
-        <div class="landscape-prompt-card">
-            <div class="prompt-rotate-icon">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-                <i class="fa-solid fa-rotate-right rotate-arrow"></i>
-            </div>
-            <h3>ROTATE TO LANDSCAPE</h3>
-            <p>For optimal 3D flight navigation and joystick ball controls, please rotate your mobile device to <strong>Landscape Mode</strong>.</p>
-            <button class="btn btn-sci-primary" id="btn-force-landscape">
-                <i class="fa-solid fa-expand"></i> ENTER LANDSCAPE FLIGHT
-            </button>
-        </div>
     </div>
 
     <!-- JavaScript Application Logic -->

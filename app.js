@@ -3,9 +3,11 @@
    Powered by Three.js (WebGL) - Abdulrahman Allam
    ───────────────────────────────────────────────────────────────────────────── */
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSpaceGame);
+} else {
     initSpaceGame();
-});
+}
 
 function initSpaceGame() {
     // 1. Core Flight & Game State
@@ -182,6 +184,7 @@ function initSpaceGame() {
     // Window Resize Handler
     window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
+        camera.fov = window.innerWidth < window.innerHeight ? 68 : 58;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
     });
@@ -842,25 +845,47 @@ function initUIControls(state, stationsData) {
         });
     }
 
-    // Warp Drive Navigation Buttons
-    const warpBtns = document.querySelectorAll('.warp-btn');
-    warpBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+    // Unified Warp Drive Navigation Buttons (Desktop Nav & Mobile Quick Bar)
+    const allWarpBtns = document.querySelectorAll('.warp-btn, .m-warp-btn');
+    allWarpBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const stationId = btn.getAttribute('data-station');
             const targetSt = stationsData.find(s => s.id === stationId);
 
             if (targetSt) {
-                warpBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                allWarpBtns.forEach(b => {
+                    if (b.getAttribute('data-station') === stationId) {
+                        b.classList.add('active');
+                    } else {
+                        b.classList.remove('active');
+                    }
+                });
+
                 if (warpNav) warpNav.classList.remove('mobile-open');
 
                 const offsetPos = new THREE.Vector3().copy(targetSt.pos).add(new THREE.Vector3(0, 15, 75));
                 state.warpTargetPos = offsetPos;
-                state.isWarping = true;
-                showToast(`Warp drive engaged to ${targetSt.name} 🚀`);
+                state.ship.position.copy(offsetPos); // Teleport ship position to target station for instant smooth docking
+                state.isWarping = false;
+                showToast(`Station accessed: ${targetSt.name} 🚀`);
+
+                // Open station modal so mobile clients immediately get content
+                dockAtStation(targetSt, state);
             }
         });
     });
+
+    // Touch Flight Controls Toggle Button
+    const btnFlightToggle = document.getElementById('toggle-flight-hud');
+    const flightControlsEl = document.getElementById('flight-controls');
+    if (btnFlightToggle && flightControlsEl) {
+        btnFlightToggle.addEventListener('click', () => {
+            const isActive = flightControlsEl.classList.toggle('active');
+            btnFlightToggle.classList.toggle('active', isActive);
+            showToast(isActive ? 'Touch flight controls enabled 🎮' : 'Touch flight controls hidden 👁️');
+        });
+    }
 
     // Dock Button Trigger
     const btnDock = document.getElementById('btn-dock-trigger');
@@ -934,21 +959,6 @@ function initUIControls(state, stationsData) {
             });
         });
     });
-
-    // Landscape Mode Request Button
-    const btnLandscape = document.getElementById('btn-force-landscape');
-    if (btnLandscape) {
-        btnLandscape.addEventListener('click', () => {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(() => {});
-            }
-            if (screen.orientation && screen.orientation.lock) {
-                screen.orientation.lock('landscape').catch(() => {});
-            }
-            const promptEl = document.getElementById('landscape-prompt');
-            if (promptEl) promptEl.style.display = 'none';
-        });
-    }
 
     // Deep Space Signal Contact Form (FormSubmit AJAX Integration)
     const contactForm = document.getElementById('sci-contact-form');
