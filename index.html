@@ -1,244 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Abdulrahman Allam | 3D Spaceflight Portfolio & Mobile Software Engineer</title>
-    <meta name="description" content="Explore the 3D Spaceplane Portfolio of Abdulrahman Allam, Mobile Software Engineer & Flutter Specialist. Pilot a spacecraft across orbital stations representing 15+ production apps and 3+ years experience.">
-    <meta name="keywords" content="Abdulrahman Allam, 3D Portfolio, Three.js Game, Flutter Engineer, Mobile Developer, Dart, Native Android, BLE, Supabase, iOS">
+    <title>Abdulrahman Allam | Senior Mobile Software Engineer & Flutter Specialist</title>
+    <meta name="description"
+        content="Portfolio of Abdulrahman Allam, Senior Mobile Software Engineer & Flutter Specialist with 3+ years experience, 15+ production apps shipped on iOS & Android, IoT BLE systems, and Supabase cloud architecture.">
+    <meta name="keywords"
+        content="Abdulrahman Allam, Flutter Engineer, Mobile Developer, Dart, Native Android, BLE, Supabase, iOS, 3D Portfolio">
     <meta name="author" content="Abdulrahman Allam">
-    
+
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Abdulrahman Allam | 3D Spaceplane Portfolio">
-    <meta property="og:description" content="Pilot a 3D spacecraft through space to discover 15+ production iOS & Android apps, IoT systems, and mobile engineering achievements.">
+    <meta property="og:title" content="Abdulrahman Allam | Senior Mobile Software Engineer">
+    <meta property="og:description"
+        content="15+ production iOS & Android apps, IoT systems, BLE integration, and high-performance Flutter architecture.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://allam-dev.github.io/">
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome 6 CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <!-- Three.js CDN -->
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Three.js CDN for 3D Space Mode -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-    <!-- Custom Theme CSS -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Modular Nordic Theme Stylesheets -->
+    <link rel="stylesheet" href="css/nord-theme.css">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/hud-3d.css">
 </head>
-<body class="space-game-body">
-    <!-- 3D Canvas Background -->
-    <canvas id="webgl-canvas"></canvas>
 
-    <!-- Cockpit HUD Overlay -->
-    <div id="hud-overlay" class="hud-container">
-        <!-- Top Flight Navigation Group -->
-        <div class="hud-top-group">
-            <header class="hud-header" id="hud-header">
-                <div class="hud-brand">
-                    <span class="callsign-badge"><i class="fa-solid fa-plane-up"></i> STARFIGHTER-01</span>
-                    <a href="#" class="hud-logo" id="hud-logo-link">allam<span>.dev</span></a>
-                </div>
+<body>
 
-                <!-- Quick Teleport / Warp Drive Navigation -->
-                <nav class="hud-warp-nav" id="warp-nav">
-                    <button class="warp-btn active" data-station="command" id="btn-warp-command" title="Warp to Command Hub">
-                        <i class="fa-solid fa-compass"></i> Command Hub
-                    </button>
-                    <button class="warp-btn" data-station="skills" id="btn-warp-skills" title="Warp to Skills Matrix">
-                        <i class="fa-solid fa-microchip"></i> Skills Matrix
-                    </button>
-                    <button class="warp-btn" data-station="hangar" id="btn-warp-hangar" title="Warp to App Hangar">
-                        <i class="fa-solid fa-rocket"></i> App Hangar
-                    </button>
-                    <button class="warp-btn" data-station="timeline" id="btn-warp-timeline" title="Warp to Experience Orbit">
-                        <i class="fa-solid fa-timeline"></i> Experience
-                    </button>
-                    <button class="warp-btn highlight" data-station="signal" id="btn-warp-signal" title="Warp to Deep Space Signal">
-                        <i class="fa-solid fa-satellite-dish"></i> Contact
-                    </button>
-                </nav>
+    <!-- ─────────────────────────────────────────────────────────────────────────────
+         STICKY HEADER & NAVBAR
+         ───────────────────────────────────────────────────────────────────────────── -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="nav-brand">
+                <a href="#" class="logo-link">allam<span>.dev</span></a>
+            </div>
 
-                <div class="hud-actions">
-                    <button class="hud-icon-btn flight-mode-btn" id="toggle-flight-hud" title="Toggle Touch Flight Controls">
-                        <i class="fa-solid fa-gamepad"></i>
-                    </button>
-                    <button class="hud-icon-btn" id="toggle-camera-btn" title="Switch Camera (Chase / Orbit)">
-                        <i class="fa-solid fa-video" id="camera-icon"></i>
-                    </button>
-                    <button class="hud-icon-btn mobile-menu-btn" id="hud-menu-toggle" aria-label="Toggle Navigation Menu">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Mobile Quick Station Warp Bar (Clean 1-Tap Navigation for Mobile) -->
-            <nav class="mobile-quick-warp" id="mobile-quick-warp">
-                <button class="m-warp-btn active" data-station="command" title="Warp to Command Hub">
-                    <i class="fa-solid fa-compass"></i> Command Hub
-                </button>
-                <button class="m-warp-btn" data-station="skills" title="Warp to Skills Matrix">
-                    <i class="fa-solid fa-microchip"></i> Skills Matrix
-                </button>
-                <button class="m-warp-btn" data-station="hangar" title="Warp to App Hangar">
-                    <i class="fa-solid fa-rocket"></i> App Hangar
-                </button>
-                <button class="m-warp-btn" data-station="timeline" title="Warp to Experience Orbit">
-                    <i class="fa-solid fa-timeline"></i> Experience
-                </button>
-                <button class="m-warp-btn highlight" data-station="signal" title="Warp to Contact">
-                    <i class="fa-solid fa-satellite-dish"></i> Contact
-                </button>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
             </nav>
-        </div>
 
-        <!-- Spatial Radar Minimap (Top Right Corner) -->
-        <div class="hud-radar" id="hud-radar">
-            <span class="radar-title">SPATIAL RADAR</span>
-            <div class="radar-scope" id="radar-scope">
-                <div class="radar-grid"></div>
-                <div class="radar-line"></div>
-                <div class="radar-player-dot"></div>
-                <div id="radar-blips"></div>
-            </div>
-        </div>
+            <div class="nav-actions">
+                <!-- Light / Dark Mode Toggle Button -->
+                <button class="btn-icon-toggle" id="theme-toggle-btn" title="Switch Theme">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
 
-        <!-- Dynamic Flight Telemetry Bar -->
-        <div class="hud-telemetry">
-            <div class="telemetry-panel speed-box">
-                <span class="telemetry-label">SPEED VELOCITY</span>
-                <span class="telemetry-value" id="hud-speed">0 <small>KM/S</small></span>
-                <div class="speed-bar-container">
-                    <div class="speed-bar-fill" id="speed-bar-fill"></div>
-                </div>
-            </div>
+                <!-- 3D Flight Game Mode Launcher Button -->
+                <button class="btn-game-mode" id="btn-launch-3d" title="Launch 3D Space Flight Mode">
+                    <i class="fa-solid fa-gamepad"></i> 🎮 3D Space Mode
+                </button>
 
-            <div class="telemetry-panel target-box">
-                <span class="telemetry-label">NEAREST ORBITAL PLANET</span>
-                <span class="telemetry-value target-name" id="hud-target-name">COMMAND HUB</span>
-                <span class="telemetry-sub" id="hud-target-dist">DISTANCE: 0M</span>
-            </div>
-
-            <div class="telemetry-panel status-box">
-                <span class="telemetry-label">STATUS SYSTEM</span>
-                <span class="telemetry-value status-ok"><i class="fa-solid fa-shield-halved"></i> SYSTEMS ONLINE</span>
-            </div>
-        </div>
-
-        <!-- Flight Mode Landscape Suggestion Indicator -->
-        <div class="flight-landscape-prompt" id="flight-landscape-prompt">
-            <i class="fa-solid fa-rotate rotate-arrow"></i> ROTATE TO LANDSCAPE FOR FLIGHT MODE
-        </div>
-
-        <!-- Proximity Docking Prompt -->
-        <div class="docking-prompt" id="docking-prompt">
-            <div class="prompt-glow"></div>
-            <div class="prompt-content">
-                <i class="fa-solid fa-satellite-dish prompt-icon pulse"></i>
-                <div class="prompt-text">
-                    <span class="prompt-title" id="prompt-station-name">COMMAND HUB PLANET</span>
-                    <span class="prompt-sub">APPROACHING ORBITAL ZONE</span>
-                </div>
-                <button class="btn-dock" id="btn-dock-trigger">
-                    <i class="fa-solid fa-right-to-bracket"></i> <span class="btn-dock-label" id="btn-dock-label">DOCK & ACCESS DATA [F]</span>
+                <button class="btn-icon-toggle mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
+    </header>
 
-        <!-- Flight Crosshair HUD -->
-        <div class="flight-crosshair">
-            <div class="crosshair-ring"></div>
-            <div class="crosshair-dot"></div>
-        </div>
+    <main>
+        <!-- ─────────────────────────────────────────────────────────────────────────────
+             HERO & BIO SECTION
+             ───────────────────────────────────────────────────────────────────────────── -->
+        <section id="about" class="hero-section">
+            <div class="section-container">
+                <div class="hero-grid">
+                    <div class="hero-content">
 
-        <!-- Flight Controls Guide Banner -->
-        <div class="controls-guide-bar" id="controls-guide">
-            <span class="guide-tag"><i class="fa-solid fa-plane-slant"></i> FLIGHT SYSTEM:</span>
-            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move 2D</span>
-            <span><kbd>Q</kbd> Elevate Up / <kbd>E</kbd> Elevate Down</span>
-            <span><kbd>SHIFT</kbd> Boost</span>
-            <span><kbd>F</kbd> / <kbd>SPACE</kbd> Dock Planet</span>
-            <button class="guide-close" id="close-guide-btn"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <!-- Intuitive On-Screen Flight Controls (Interactive Joystick Ball + 3rd Axis Elevation) -->
-        <div class="on-screen-flight-controls" id="flight-controls">
-            <!-- Left Side: Interactive Flight Joystick Ball Controller -->
-            <div class="joystick-container" id="joystick-container">
-                <div class="joystick-base" id="joystick-base">
-                    <div class="joystick-ring"></div>
-                    <div class="joystick-ball" id="joystick-ball">
-                        <i class="fa-solid fa-gamepad"></i>
-                    </div>
-                </div>
-                <span class="joystick-label">FLIGHT JOYSTICK</span>
-            </div>
-
-            <!-- Right Side: 3rd Axis Elevation (Up / Down) + Boost -->
-            <div class="elevation-controls">
-                <button class="axis-btn btn-up" id="btn-ctrl-up" title="Elevate UP (Q)">
-                    <i class="fa-solid fa-angle-up"></i>
-                    <span>UP</span>
-                </button>
-                <button class="axis-btn btn-down" id="btn-ctrl-down" title="Elevate DOWN (E)">
-                    <i class="fa-solid fa-angle-down"></i>
-                    <span>DOWN</span>
-                </button>
-                <button class="axis-btn btn-boost-action" id="btn-ctrl-boost" title="Engage Speed Boost (Shift)">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>BOOST</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sci-Fi Station Modals Overlay -->
-    <div class="station-modal-overlay" id="station-modal-overlay">
-        <div class="station-modal-window">
-            <button class="modal-close-btn" id="station-modal-close" title="Undock & Resume Flight">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Station 1: Command Hub -->
-            <div class="station-modal-content" id="modal-station-command">
-                <div class="modal-header-strip">
-                    <span class="modal-station-badge"><i class="fa-solid fa-compass"></i> ORBITAL STATION 01</span>
-                    <h2 class="modal-station-title">Command Hub & Metrics</h2>
-                </div>
-
-                <div class="modal-grid-bio">
-                    <div class="modal-profile-card">
-                        <div class="profile-badge">Available for Mobile Engineering Opportunities</div>
-                        <h1 class="engineer-name">Abdulrahman <span class="accent-text">Allam</span></h1>
-                        <h3 class="engineer-title">Mobile Software Engineer / Flutter Specialist</h3>
-                        <p class="engineer-bio">
-                            Senior Mobile Architect with <strong>3+ years of professional experience</strong> engineering <strong>15+ production-grade applications</strong> on iOS & Android for <strong>50+ global clients</strong>. Specialist in IoT hardware integration (BLE), real-time Socket.io telemetry, Supabase cloud architecture, and clean app design.
+                        <h1 class="hero-name">Abdulrahman <span class="accent-text">Allam</span></h1>
+                        <h2 class="hero-title">Senior Mobile Software Engineer / Flutter Specialist</h2>
+                        <p class="hero-bio">
+                            Senior Mobile Architect with <strong>3+ years of professional experience</strong>
+                            engineering <strong>15+ production-grade applications</strong> on iOS & Android for
+                            <strong>50+ global clients</strong>. Specialist in IoT hardware integration (BLE), real-time
+                            Socket.io telemetry, Supabase cloud architecture, and high-performance cross-platform
+                            design.
                         </p>
-                        
-                        <div class="profile-actions">
-                            <a href="Abdulrahman_Allam_Flutter_Developer_2026.pdf" download="Abdulrahman_Allam_Flutter_Developer_2026.pdf" target="_blank" class="btn btn-sci-primary">
+
+                        <div class="hero-actions">
+                            <a href="Abdulrahman_Allam_Flutter_Developer_2026.pdf" download target="_blank"
+                                class="btn-primary">
                                 <i class="fa-solid fa-file-pdf"></i> Download Resume (PDF)
                             </a>
-                            <button class="btn btn-sci-outline" id="btn-modal-copy-email">
+                            <button class="btn-outline btn-copy-email">
                                 <i class="fa-regular fa-copy"></i> Copy Email
                             </button>
                         </div>
 
-                        <div class="social-pills">
-                            <a href="mailto:abdelrhmnallam@gmail.com" target="_blank" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                            <a href="https://www.linkedin.com/in/allam-dev" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://github.com/allam-dev" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                            <a href="tel:+201028264418" title="Phone"><i class="fa-solid fa-phone"></i></a>
+                        <div class="social-links">
+                            <a href="mailto:abdelrhmnallam@gmail.com" target="_blank" class="social-icon-link"
+                                title="Email"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="https://www.linkedin.com/in/allam-dev" target="_blank" class="social-icon-link"
+                                title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://github.com/allam-dev" target="_blank" class="social-icon-link"
+                                title="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="tel:+201028264418" class="social-icon-link" title="Phone"><i
+                                    class="fa-solid fa-phone"></i></a>
                             <span class="loc-tag"><i class="fa-solid fa-location-dot"></i> Cairo, Egypt</span>
                         </div>
                     </div>
 
-                    <div class="modal-metrics-grid">
+                    <div class="metrics-grid">
                         <div class="metric-card">
                             <i class="fa-solid fa-mobile-screen-button metric-icon"></i>
                             <div class="metric-val">15+</div>
@@ -254,7 +139,7 @@
                             <div class="metric-val">3+</div>
                             <div class="metric-lbl">Years Engineering Exp</div>
                         </div>
-                        <div class="metric-card highlight-card">
+                        <div class="metric-card highlight-metric">
                             <i class="fa-solid fa-award metric-icon"></i>
                             <div class="metric-val">2nd</div>
                             <div class="metric-lbl">Corporate Award Place</div>
@@ -262,344 +147,530 @@
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Station 2: Skills Matrix -->
-            <div class="station-modal-content" id="modal-station-skills">
-                <div class="modal-header-strip">
-                    <span class="modal-station-badge"><i class="fa-solid fa-microchip"></i> ORBITAL STATION 02</span>
-                    <h2 class="modal-station-title">Technical Expertise Matrix</h2>
-                </div>
-
-                <div class="skills-filter-pills">
-                    <button class="skill-pill active" data-cat="all">All Skills</button>
-                    <button class="skill-pill" data-cat="mobile">Mobile Core</button>
-                    <button class="skill-pill" data-cat="hardware">Real-Time & BLE</button>
-                    <button class="skill-pill" data-cat="backend">Databases & Cloud</button>
-                    <button class="skill-pill" data-cat="integrations">Maps & Payments</button>
-                </div>
-
-                <div class="sci-skills-grid">
-                    <div class="sci-skill-card" data-cat="mobile">
-                        <i class="fa-brands fa-flutter card-ico"></i>
-                        <h4>Flutter 3.x & Dart</h4>
-                        <p>Cross-platform iOS & Android engineering, BLoC / Riverpod state management, custom UI engines, clean architecture.</p>
-                        <div class="skill-tags"><span>Flutter 3.x</span><span>Dart</span><span>Clean Arch</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="mobile">
-                        <i class="fa-brands fa-android card-ico"></i>
-                        <h4>Native Android</h4>
-                        <p>Java & Kotlin platform channels, native background services, low-level hardware driver bindings.</p>
-                        <div class="skill-tags"><span>Java/Kotlin</span><span>Platform Channels</span><span>Foreground Services</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="hardware">
-                        <i class="fa-solid fa-bluetooth card-ico"></i>
-                        <h4>Bluetooth Low Energy (BLE)</h4>
-                        <p>Direct native Android BLE discovery, GATT specs, instant hardware pairing, low latency commands.</p>
-                        <div class="skill-tags"><span>Native BLE</span><span>GATT Specs</span><span>Hardware Pairing</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="hardware">
-                        <i class="fa-solid fa-bolt card-ico"></i>
-                        <h4>Real-Time Sockets</h4>
-                        <p>Socket.io event pipelines, WebSockets, live telemetry synchronization across IoT devices.</p>
-                        <div class="skill-tags"><span>Socket.io</span><span>WebSockets</span><span>Telemetry</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="backend">
-                        <i class="fa-solid fa-database card-ico"></i>
-                        <h4>Supabase & PostgreSQL</h4>
-                        <p>Real-time database listener subscriptions, row-level security (RLS), custom backend edge functions.</p>
-                        <div class="skill-tags"><span>Supabase</span><span>Realtime DB</span><span>PostgreSQL</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="backend">
-                        <i class="fa-solid fa-fire-flame-curved card-ico"></i>
-                        <h4>Firebase Ecosystem</h4>
-                        <p>Firestore real-time sync, Firebase Auth, FCM Push Notifications, Cloud Functions, and Analytics.</p>
-                        <div class="skill-tags"><span>Firestore</span><span>FCM Push</span><span>Auth</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="integrations">
-                        <i class="fa-solid fa-map-location-dot card-ico"></i>
-                        <h4>Google Maps & GPS</h4>
-                        <p>Live GPS location tracking, dynamic route rendering, marker clustering, geofencing, vehicle dispatching.</p>
-                        <div class="skill-tags"><span>Google Maps SDK</span><span>GPS Dispatch</span><span>Geofencing</span></div>
-                    </div>
-
-                    <div class="sci-skill-card" data-cat="integrations">
-                        <i class="fa-solid fa-credit-card card-ico"></i>
-                        <h4>In-App Purchases (IAP)</h4>
-                        <p>Google Play Billing & Apple StoreKit integration, consultation checkouts, subscriptions.</p>
-                        <div class="skill-tags"><span>Play Billing</span><span>StoreKit</span><span>Payments</span></div>
-                    </div>
-                </div>
+        <!-- ─────────────────────────────────────────────────────────────────────────────
+             TECHNICAL SKILLS MATRIX
+             ───────────────────────────────────────────────────────────────────────────── -->
+        <section id="skills" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">TECHNICAL EXPERTISE</span>
+                <h2 class="section-title">Skills & Architecture Matrix</h2>
+                <p class="section-subtitle">Comprehensive mastery across modern mobile & IoT ecosystems</p>
             </div>
 
-            <!-- Station 3: App Hangar (Projects) -->
-            <div class="station-modal-content" id="modal-station-hangar">
-                <div class="modal-header-strip">
-                    <span class="modal-station-badge"><i class="fa-solid fa-rocket"></i> ORBITAL STATION 03</span>
-                    <h2 class="modal-station-title">Production App Hangar (7 Featured Projects)</h2>
-                </div>
-
-                <div class="hangar-grid">
-                    <!-- Project 1: ARU Smart -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/ARU Smark.png" alt="ARU Smart Home">
-                            <span class="badge-cat"><i class="fa-solid fa-microchip"></i> IoT Automation</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>ARU Smart Home Automation</h3>
-                            <p class="company-sub">ARU Group · Part-Time / Hybrid</p>
-                            <p class="desc-text">Cross-platform smart home automation app enabling multi-property device and scene control. Built from scratch with instant wireless pairing.</p>
-                            <ul class="bullet-list">
-                                <li>Engineered native Android BLE without 3rd-party bridge overhead for instant pairing.</li>
-                                <li>Integrated Socket.io real-time pipelines and REST APIs for live telemetry.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>Native BLE</span><span>Socket.io</span><span>REST API</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://play.google.com/store/apps/details?id=com.arugroups.smartHome&hl=en_US" target="_blank" class="btn btn-store">
-                                    <i class="fa-brands fa-google-play"></i> Google Play
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: ELARABY System -->
-                    <div class="hangar-card highlight-border">
-                        <div class="hangar-img-box">
-                            <img src="assets/elaraby_reporting.png" alt="ELARABY Platform">
-                            <span class="badge-cat badge-gold"><i class="fa-solid fa-trophy"></i> 2nd Place Award Winner</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>ELARABY Industrial Reporting Platform</h3>
-                            <p class="company-sub">ELARABY Group · Software Internship</p>
-                            <p class="desc-text">Enterprise mobile system built to digitize factory breakdown reports and spare-part retrievals, automating multi-tier corporate approvals.</p>
-                            <ul class="bullet-list">
-                                <li>Saved 316K–540K EGP annually by eliminating paper workflows.</li>
-                                <li>Cut report duration from 5–10 mins to a single submission, saving 6 hours daily.</li>
-                                <li>Awarded 2nd Place among corporate intern submissions for business impact.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>Supabase</span><span>Workflows</span><span>Realtime Sync</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://www.canva.com/design/DAGgejxpG1c/e0A3yvRKSstPEjActU0bfg/view" target="_blank" class="btn btn-store">
-                                    <i class="fa-solid fa-file-powerpoint"></i> Canva Deck Presentation
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Doctor Online -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/doctor.png" alt="Doctor Online">
-                            <span class="badge-cat"><i class="fa-solid fa-heart-pulse"></i> Healthcare</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>Doctor Online Healthcare Marketplace</h3>
-                            <p class="company-sub">Upwork Freelance · Google Play Store</p>
-                            <p class="desc-text">Healthcare marketplace connecting patients with specialists for remote medical consultations across 4 disciplines with secure booking.</p>
-                            <ul class="bullet-list">
-                                <li>Implemented Firebase real-time data sync for live appointment status updates.</li>
-                                <li>Configured In-App Purchase (IAP) checkout workflow for digital booking.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>Firebase</span><span>In-App Purchase</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://play.google.com/store/apps/details?id=com.banna.doctoronline" target="_blank" class="btn btn-store">
-                                    <i class="fa-brands fa-google-play"></i> Google Play
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: El Herafyeen -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/elherfayen.png" alt="El Herafyeen">
-                            <span class="badge-cat"><i class="fa-solid fa-car"></i> Automotive Network</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>El Herafyeen Automotive Service Network</h3>
-                            <p class="company-sub">Upwork Freelance · Google Play Store</p>
-                            <p class="desc-text">Automotive service marketplace connecting drivers to emergency towing, maintenance, and vehicle transport centers in real time.</p>
-                            <ul class="bullet-list">
-                                <li>Configured real-time GPS emergency service discovery & provider markers.</li>
-                                <li>Integrated Google Maps SDK for dynamic route mapping & provider distance tracking.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>Google Maps SDK</span><span>GPS Dispatch</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://play.google.com/store/apps/details?id=com.elherafyeen.elherafyeen" target="_blank" class="btn btn-store">
-                                    <i class="fa-brands fa-google-play"></i> Google Play
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5: Safir Chat -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/chat.png" alt="Safir Chat">
-                            <span class="badge-cat"><i class="fa-solid fa-comments"></i> Real-Time Messenger</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>Safir Chat Instant Messenger</h3>
-                            <p class="company-sub">Upwork Freelance · Apple App Store</p>
-                            <p class="desc-text">High-performance instant messaging application delivering sub-second message routing, media attachments, and offline push alerts.</p>
-                            <ul class="bullet-list">
-                                <li>Designed reactive Supabase backend architecture with real-time socket listeners.</li>
-                                <li>Configured FCM push notification pipeline for instant offline alert delivery.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>Supabase Realtime</span><span>FCM Push</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://apps.apple.com/eg/app/safir-chat/id6754294350" target="_blank" class="btn btn-store-ios">
-                                    <i class="fa-brands fa-apple"></i> App Store
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6: Commute Travel -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/comuute_travel.png" alt="Commute Travel">
-                            <span class="badge-cat"><i class="fa-solid fa-route"></i> Mobility Platform</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>Commute Travel Ride-Sharing Platform</h3>
-                            <p class="company-sub">Upwork Freelance · Apple App Store</p>
-                            <p class="desc-text">Ride-sharing platform connecting passengers and drivers with trip booking, live status tracking, and a dual-rating trust system.</p>
-                            <ul class="bullet-list">
-                                <li>Implemented OTP-verified phone authentication & driver approval pipeline.</li>
-                                <li>Engineered real-time trip status lifecycle (booking, pickup, ride in-progress, completion).</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>OTP Auth</span><span>Live Tracking</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://apps.apple.com/eg/app/commute-travel/id6783740562" target="_blank" class="btn btn-store-ios">
-                                    <i class="fa-brands fa-apple"></i> App Store
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 7: Loop Market -->
-                    <div class="hangar-card">
-                        <div class="hangar-img-box">
-                            <img src="assets/loog_market.png" alt="Loop Market">
-                            <span class="badge-cat"><i class="fa-solid fa-shop"></i> Peer-to-Peer E-Com</span>
-                        </div>
-                        <div class="hangar-body">
-                            <h3>Loop Market Peer-to-Peer E-Commerce</h3>
-                            <p class="company-sub">Upwork Freelance · Apple App Store</p>
-                            <p class="desc-text">Community marketplace for buying and selling local pre-owned goods with direct buyer-seller chat and trust scoring.</p>
-                            <ul class="bullet-list">
-                                <li>Built real-time buyer-seller in-app chat with image attachment sharing.</li>
-                                <li>Configured faceted product search, location filtering, and item flagging.</li>
-                            </ul>
-                            <div class="tech-pills"><span>Flutter</span><span>In-App Chat</span><span>Faceted Search</span></div>
-                            <div class="card-action-bar">
-                                <a href="https://apps.apple.com/eg/app/loop-market/id6779143704" target="_blank" class="btn btn-store-ios">
-                                    <i class="fa-brands fa-apple"></i> App Store
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="skills-filter-bar">
+                <button class="skill-filter-pill active" data-cat="all">All Skills</button>
+                <button class="skill-filter-pill" data-cat="mobile">Mobile Core</button>
+                <button class="skill-filter-pill" data-cat="hardware">Real-Time & BLE</button>
+                <button class="skill-filter-pill" data-cat="backend">Databases & Cloud</button>
+                <button class="skill-filter-pill" data-cat="integrations">Maps & Payments</button>
             </div>
 
-            <!-- Station 4: Work Experience -->
-            <div class="station-modal-content" id="modal-station-timeline">
-                <div class="modal-header-strip">
-                    <span class="modal-station-badge"><i class="fa-solid fa-timeline"></i> ORBITAL STATION 04</span>
-                    <h2 class="modal-station-title">Work Experience Timeline</h2>
+            <div class="skills-grid">
+                <div class="skill-card" data-cat="mobile">
+                    <i class="fa-brands fa-flutter skill-ico"></i>
+                    <h3>Flutter 3.x & Dart</h3>
+                    <p>Cross-platform iOS & Android engineering, BLoC / Riverpod state management, custom UI engines,
+                        clean architecture.</p>
+                    <div class="skill-tag-group"><span class="skill-tag">Flutter 3.x</span><span
+                            class="skill-tag">Dart</span><span class="skill-tag">Clean Arch</span></div>
                 </div>
 
-                <div class="sci-timeline">
-                    <div class="sci-timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-box">
-                            <div class="t-head">
-                                <h3>Flutter Developer</h3>
-                                <h4>ARU Group</h4>
-                                <span class="t-date"><i class="fa-regular fa-calendar"></i> Mar 2025 – Apr 2026 · Hybrid / Part-Time</span>
-                            </div>
-                            <ul>
-                                <li><strong>Launched ARU Smart</strong> cross-platform home automation app on Google Play to enable multi-property device and scene control.</li>
-                                <li><strong>Engineered native Android Bluetooth (BLE)</strong> integration without 3rd-party bridge overhead for instant device discovery.</li>
-                                <li><strong>Enabled live remote monitoring</strong> and state synchronization at scale by integrating Socket.io real-time pipelines and REST APIs.</li>
-                            </ul>
-                        </div>
+                <div class="skill-card" data-cat="mobile">
+                    <i class="fa-brands fa-android skill-ico"></i>
+                    <h3>Native Android</h3>
+                    <p>Java & Kotlin platform channels, native background services, low-level hardware driver bindings.
+                    </p>
+                    <div class="skill-tag-group"><span class="skill-tag">Java/Kotlin</span><span
+                            class="skill-tag">Platform Channels</span><span class="skill-tag">Foreground Services</span>
                     </div>
+                </div>
 
-                    <div class="sci-timeline-item highlight-item">
-                        <div class="timeline-dot gold-dot"></div>
-                        <div class="timeline-box">
-                            <div class="t-head">
-                                <h3>Software Engineer – Mobile Developer (Flutter)</h3>
-                                <h4>ELARABY Group <span class="badge-award-sm"><i class="fa-solid fa-award"></i> 2nd Place Award Winner</span></h4>
-                                <span class="t-date"><i class="fa-regular fa-calendar"></i> Oct 2024 – May 2025</span>
-                            </div>
-                            <ul>
-                                <li><strong>Spearheaded ELARABY Reporting System</strong> to digitize 40 daily fault reports and 60 spare-part retrievals, eliminating 867–1,483 EGP in daily paper losses (316K–540K EGP/year).</li>
-                                <li><strong>Accelerated multi-department workflow velocity</strong> by cutting per-report processing time from 5–10 minutes down to a single digital submission.</li>
-                                <li><strong>Reduced manual data-entry time by up to 6 hours daily</strong> while boosting visibility into fault resolutions via a unified Flutter and Supabase platform.</li>
-                            </ul>
-                        </div>
-                    </div>
+                <div class="skill-card" data-cat="hardware">
+                    <i class="fa-solid fa-bluetooth skill-ico"></i>
+                    <h3>Bluetooth Low Energy (BLE)</h3>
+                    <p>Direct native Android BLE discovery, GATT specs, instant hardware pairing, low latency commands.
+                    </p>
+                    <div class="skill-tag-group"><span class="skill-tag">Native BLE</span><span class="skill-tag">GATT
+                            Specs</span><span class="skill-tag">Hardware Pairing</span></div>
+                </div>
+
+                <div class="skill-card" data-cat="hardware">
+                    <i class="fa-solid fa-bolt skill-ico"></i>
+                    <h3>Real-Time Sockets</h3>
+                    <p>Socket.io event pipelines, WebSockets, live telemetry synchronization across IoT devices.</p>
+                    <div class="skill-tag-group"><span class="skill-tag">Socket.io</span><span
+                            class="skill-tag">WebSockets</span><span class="skill-tag">Telemetry</span></div>
+                </div>
+
+                <div class="skill-card" data-cat="backend">
+                    <i class="fa-solid fa-database skill-ico"></i>
+                    <h3>Supabase & PostgreSQL</h3>
+                    <p>Real-time database listener subscriptions, row-level security (RLS), custom backend edge
+                        functions.</p>
+                    <div class="skill-tag-group"><span class="skill-tag">Supabase</span><span class="skill-tag">Realtime
+                            DB</span><span class="skill-tag">PostgreSQL</span></div>
+                </div>
+
+                <div class="skill-card" data-cat="backend">
+                    <i class="fa-solid fa-fire-flame-curved skill-ico"></i>
+                    <h3>Firebase Ecosystem</h3>
+                    <p>Firestore real-time sync, Firebase Auth, FCM Push Notifications, Cloud Functions, and Analytics.
+                    </p>
+                    <div class="skill-tag-group"><span class="skill-tag">Firestore</span><span class="skill-tag">FCM
+                            Push</span><span class="skill-tag">Auth</span></div>
+                </div>
+
+                <div class="skill-card" data-cat="integrations">
+                    <i class="fa-solid fa-map-location-dot skill-ico"></i>
+                    <h3>Google Maps & GPS</h3>
+                    <p>Live GPS location tracking, dynamic route rendering, marker clustering, geofencing, vehicle
+                        dispatching.</p>
+                    <div class="skill-tag-group"><span class="skill-tag">Google Maps SDK</span><span
+                            class="skill-tag">GPS Dispatch</span><span class="skill-tag">Geofencing</span></div>
+                </div>
+
+                <div class="skill-card" data-cat="integrations">
+                    <i class="fa-solid fa-credit-card skill-ico"></i>
+                    <h3>In-App Purchases (IAP)</h3>
+                    <p>Google Play Billing & Apple StoreKit integration, consultation checkouts, subscriptions.</p>
+                    <div class="skill-tag-group"><span class="skill-tag">Play Billing</span><span
+                            class="skill-tag">StoreKit</span><span class="skill-tag">Payments</span></div>
                 </div>
             </div>
+        </section>
 
-            <!-- Station 5: Deep Space Signal (Contact & Resume) -->
-            <div class="station-modal-content" id="modal-station-signal">
-                <div class="modal-header-strip">
-                    <span class="modal-station-badge"><i class="fa-solid fa-satellite-dish"></i> ORBITAL STATION 05</span>
-                    <h2 class="modal-station-title">Deep Space Signal & Direct Contact</h2>
-                </div>
+        <!-- ─────────────────────────────────────────────────────────────────────────────
+             PRODUCTION APP HANGAR (PROJECTS)
+             ───────────────────────────────────────────────────────────────────────────── -->
+        <section id="projects" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">PRODUCTION PORTFOLIO</span>
+                
+                <p class="section-subtitle">Production iOS & Android apps deployed on Google Play & App Store</p>
+            </div>
 
-                <div class="contact-grid-sci">
-                    <div class="contact-info-panel">
-                        <h3>Initiate Direct Transmission</h3>
-                        <p>Available for senior mobile engineering roles, iOS/Android contracts, IoT system architecture, and Flutter consultation.</p>
-                        
-                        <div class="c-detail"><i class="fa-solid fa-envelope"></i> abdelrhmnallam@gmail.com</div>
-                        <div class="c-detail"><i class="fa-solid fa-phone"></i> +20 102 826 4418</div>
-                        <div class="c-detail"><i class="fa-solid fa-location-dot"></i> Cairo, Egypt</div>
-                        
-                        <div class="profile-actions" style="margin-top: 1.5rem;">
-                            <a href="Abdulrahman_Allam_Flutter_Developer_2026.pdf" download="Abdulrahman_Allam_Flutter_Developer_2026.pdf" target="_blank" class="btn btn-sci-primary">
-                                <i class="fa-solid fa-file-pdf"></i> Download Resume (PDF)
+            <div class="projects-grid">
+                <!-- Project 1: ARU Smart -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/ARU Smark.png" alt="ARU Smart Home">
+                        <span class="project-badge"><i class="fa-solid fa-microchip"></i> IoT Automation</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>ARU Smart Home Automation</h3>
+                        <p class="company-sub">ARU Group · Part-Time / Hybrid</p>
+                        <p class="project-desc">Cross-platform smart home automation app enabling multi-property device
+                            and scene control. Built from scratch with instant wireless pairing.</p>
+                        <ul class="bullet-list">
+                            <li>Engineered native Android BLE without 3rd-party bridge overhead for instant pairing.
+                            </li>
+                            <li>Integrated Socket.io real-time pipelines and REST APIs for live telemetry.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span class="tech-pill">Native
+                                BLE</span><span class="tech-pill">Socket.io</span><span class="tech-pill">REST
+                                API</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://play.google.com/store/apps/details?id=com.arugroups.smartHome&hl=en_US"
+                                target="_blank" class="btn-store">
+                                <i class="fa-brands fa-google-play"></i> Google Play
                             </a>
-                            <button class="btn btn-sci-outline" id="btn-modal-copy-email-2">
-                                <i class="fa-regular fa-copy"></i> Copy Email
-                            </button>
-                        </div>
-
-                        <div class="social-pills" style="margin-top: 1.25rem;">
-                            <a href="mailto:abdelrhmnallam@gmail.com" target="_blank" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                            <a href="https://www.linkedin.com/in/allam-dev" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://github.com/allam-dev" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
+                </div>
 
-                    <form class="sci-contact-form" id="sci-contact-form">
-                        <div class="form-group">
-                            <label for="sci-name">SENDER CALLSIGN / NAME</label>
-                            <input type="text" id="sci-name" placeholder="e.g. Sarah Connor" required>
+                <!-- Project 2: ELARABY System -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/elaraby_reporting.png" alt="ELARABY Platform">
+                        <span class="project-badge badge-gold"><i class="fa-solid fa-trophy"></i> 2nd Place Award
+                            Winner</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>ELARABY Industrial Reporting Platform</h3>
+                        <p class="company-sub">ELARABY Group · Software Internship</p>
+                        <p class="project-desc">Enterprise mobile system built to digitize factory breakdown reports and
+                            spare-part retrievals, automating multi-tier corporate approvals.</p>
+                        <ul class="bullet-list">
+                            <li>Saved 316K–540K EGP annually by eliminating paper workflows.</li>
+                            <li>Cut report duration from 5–10 mins to a single submission, saving 6 hours daily.</li>
+                            <li>Awarded 2nd Place among corporate intern submissions for business impact.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span
+                                class="tech-pill">Supabase</span><span class="tech-pill">Workflows</span><span
+                                class="tech-pill">Realtime Sync</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://www.canva.com/design/DAGgejxpG1c/e0A3yvRKSstPEjActU0bfg/view"
+                                target="_blank" class="btn-store">
+                                <i class="fa-solid fa-file-powerpoint"></i> Canva Deck Presentation
+                            </a>
                         </div>
-                        <div class="form-group">
-                            <label for="sci-email">RETURN FREQUENCY / EMAIL</label>
-                            <input type="email" id="sci-email" placeholder="e.g. sarah@example.com" required>
+                    </div>
+                </div>
+
+                <!-- Project 3: Doctor Online -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/doctor.png" alt="Doctor Online">
+                        <span class="project-badge"><i class="fa-solid fa-heart-pulse"></i> Healthcare</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Doctor Online Healthcare Marketplace</h3>
+                        <p class="company-sub">Upwork Freelance · Google Play Store</p>
+                        <p class="project-desc">Healthcare marketplace connecting patients with specialists for remote
+                            medical consultations across 4 disciplines with secure booking.</p>
+                        <ul class="bullet-list">
+                            <li>Implemented Firebase real-time data sync for live appointment status updates.</li>
+                            <li>Configured In-App Purchase (IAP) checkout workflow for digital booking.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span
+                                class="tech-pill">Firebase</span><span class="tech-pill">In-App Purchase</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://play.google.com/store/apps/details?id=com.banna.doctoronline"
+                                target="_blank" class="btn-store">
+                                <i class="fa-brands fa-google-play"></i> Google Play
+                            </a>
                         </div>
-                        <div class="form-group">
-                            <label for="sci-message">TRANSMISSION MESSAGE</label>
-                            <textarea id="sci-message" rows="4" placeholder="Describe your mobile engineering opportunity or project..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Project 4: El Herafyeen -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/elherfayen.png" alt="El Herafyeen">
+                        <span class="project-badge"><i class="fa-solid fa-car"></i> Automotive Network</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>El Herafyeen Automotive Service Network</h3>
+                        <p class="company-sub">Upwork Freelance · Google Play Store</p>
+                        <p class="project-desc">Automotive service marketplace connecting drivers to emergency towing,
+                            maintenance, and vehicle transport centers in real time.</p>
+                        <ul class="bullet-list">
+                            <li>Configured real-time GPS emergency service discovery & provider markers.</li>
+                            <li>Integrated Google Maps SDK for dynamic route mapping & provider distance tracking.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span class="tech-pill">Google
+                                Maps SDK</span><span class="tech-pill">GPS Dispatch</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://play.google.com/store/apps/details?id=com.elherafyeen.elherafyeen"
+                                target="_blank" class="btn-store">
+                                <i class="fa-brands fa-google-play"></i> Google Play
+                            </a>
                         </div>
-                        <button type="submit" class="btn-sci-submit" id="btn-submit-contact">
-                            <i class="fa-solid fa-paper-plane"></i> TRANSMIT SIGNAL NOW
+                    </div>
+                </div>
+
+                <!-- Project 5: Safir Chat -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/chat.png" alt="Safir Chat">
+                        <span class="project-badge"><i class="fa-solid fa-comments"></i> Real-Time Messenger</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Safir Chat Instant Messenger</h3>
+                        <p class="company-sub">Upwork Freelance · Apple App Store</p>
+                        <p class="project-desc">High-performance instant messaging application delivering sub-second
+                            message routing, media attachments, and offline push alerts.</p>
+                        <ul class="bullet-list">
+                            <li>Designed reactive Supabase backend architecture with real-time socket listeners.</li>
+                            <li>Configured FCM push notification pipeline for instant offline alert delivery.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span class="tech-pill">Supabase
+                                Realtime</span><span class="tech-pill">FCM Push</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://apps.apple.com/eg/app/safir-chat/id6754294350" target="_blank"
+                                class="btn-store-ios">
+                                <i class="fa-brands fa-apple"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Commute Travel -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/comuute_travel.png" alt="Commute Travel">
+                        <span class="project-badge"><i class="fa-solid fa-route"></i> Mobility Platform</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Commute Travel Ride-Sharing Platform</h3>
+                        <p class="company-sub">Upwork Freelance · Apple App Store</p>
+                        <p class="project-desc">Ride-sharing platform connecting passengers and drivers with trip
+                            booking, live status tracking, and a dual-rating trust system.</p>
+                        <ul class="bullet-list">
+                            <li>Implemented OTP-verified phone authentication & driver approval pipeline.</li>
+                            <li>Engineered real-time trip status lifecycle (booking, pickup, ride in-progress,
+                                completion).</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span class="tech-pill">OTP
+                                Auth</span><span class="tech-pill">Live Tracking</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://apps.apple.com/eg/app/commute-travel/id6783740562" target="_blank"
+                                class="btn-store-ios">
+                                <i class="fa-brands fa-apple"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7: Loop Market -->
+                <div class="project-card">
+                    <div class="project-img-box">
+                        <img src="assets/loog_market.png" alt="Loop Market">
+                        <span class="project-badge"><i class="fa-solid fa-shop"></i> Peer-to-Peer E-Com</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Loop Market Peer-to-Peer E-Commerce</h3>
+                        <p class="company-sub">Upwork Freelance · Apple App Store</p>
+                        <p class="project-desc">Community marketplace for buying and selling local pre-owned goods with
+                            direct buyer-seller chat and trust scoring.</p>
+                        <ul class="bullet-list">
+                            <li>Built real-time buyer-seller in-app chat with image attachment sharing.</li>
+                            <li>Configured faceted product search, location filtering, and item flagging.</li>
+                        </ul>
+                        <div class="tech-pills"><span class="tech-pill">Flutter</span><span class="tech-pill">In-App
+                                Chat</span><span class="tech-pill">Faceted Search</span></div>
+                        <div class="card-action-bar">
+                            <a href="https://apps.apple.com/eg/app/loop-market/id6779143704" target="_blank"
+                                class="btn-store-ios">
+                                <i class="fa-brands fa-apple"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────────────────────
+             WORK EXPERIENCE TIMELINE
+             ───────────────────────────────────────────────────────────────────────────── -->
+        <section id="experience" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">CAREER MILESTONES</span>
+                <h2 class="section-title">Work Experience</h2>
+                <p class="section-subtitle">Professional track record in corporate engineering & product delivery</p>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="t-head">
+                            <h3>Flutter Developer</h3>
+                            <h4>ARU Group</h4>
+                            <span class="t-date"><i class="fa-regular fa-calendar"></i> Mar 2025 – Apr 2026 · Hybrid /
+                                Part-Time</span>
+                        </div>
+                        <ul>
+                            <li><strong>Launched ARU Smart</strong> cross-platform home automation app on Google Play to
+                                enable multi-property device and scene control.</li>
+                            <li><strong>Engineered native Android Bluetooth (BLE)</strong> integration without 3rd-party
+                                bridge overhead for instant device discovery.</li>
+                            <li><strong>Enabled live remote monitoring</strong> and state synchronization at scale by
+                                integrating Socket.io real-time pipelines and REST APIs.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot gold-dot"></div>
+                    <div class="timeline-card">
+                        <div class="t-head">
+                            <h3>Software Engineer – Mobile Developer (Flutter)</h3>
+                            <h4>ELARABY Group <span class="award-badge-sm"><i class="fa-solid fa-award"></i> 2nd Place
+                                    Award Winner</span></h4>
+                            <span class="t-date"><i class="fa-regular fa-calendar"></i> Oct 2024 – May 2025</span>
+                        </div>
+                        <ul>
+                            <li><strong>Spearheaded ELARABY Reporting System</strong> to digitize 40 daily fault reports
+                                and 60 spare-part retrievals, eliminating 867–1,483 EGP in daily paper losses (316K–540K
+                                EGP/year).</li>
+                            <li><strong>Accelerated multi-department workflow velocity</strong> by cutting per-report
+                                processing time from 5–10 minutes down to a single digital submission.</li>
+                            <li><strong>Reduced manual data-entry time by up to 6 hours daily</strong> while boosting
+                                visibility into fault resolutions via a unified Flutter and Supabase platform.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────────────────────
+             CONTACT & DIRECT TRANSMISSION
+             ───────────────────────────────────────────────────────────────────────────── -->
+        <section id="contact" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">DIRECT FREQUENCY</span>
+                <h2 class="section-title">Initiate Contact</h2>
+                <p class="section-subtitle">Available for senior mobile roles, iOS/Android contracts, and Flutter
+                    consultations</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Whether you have an upcoming mobile app project, IoT integration needs, or an engineering role,
+                        feel free to reach out directly.</p>
+
+                    <div class="c-detail"><i class="fa-solid fa-envelope"></i> abdelrhmnallam@gmail.com</div>
+                    <div class="c-detail"><i class="fa-solid fa-phone"></i> +20 102 826 4418</div>
+                    <div class="c-detail"><i class="fa-solid fa-location-dot"></i> Cairo, Egypt</div>
+
+                    <div class="hero-actions" style="margin-top: 1.5rem;">
+                        <a href="Abdulrahman_Allam_Flutter_Developer_2026.pdf" download target="_blank"
+                            class="btn-primary">
+                            <i class="fa-solid fa-file-pdf"></i> Download Resume (PDF)
+                        </a>
+                        <button class="btn-outline btn-copy-email">
+                            <i class="fa-regular fa-copy"></i> Copy Email
                         </button>
-                    </form>
+                    </div>
+
+                    <div class="social-links" style="margin-top: 1.25rem;">
+                        <a href="mailto:abdelrhmnallam@gmail.com" target="_blank" class="social-icon-link"
+                            title="Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/allam-dev" target="_blank" class="social-icon-link"
+                            title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://github.com/allam-dev" target="_blank" class="social-icon-link"
+                            title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">SENDER NAME / COMPANY</label>
+                        <input type="text" id="contact-name" placeholder="e.g. Sarah Connor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">RETURN EMAIL</label>
+                        <input type="email" id="contact-email" placeholder="e.g. sarah@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">MESSAGE</label>
+                        <textarea id="contact-message" rows="4"
+                            placeholder="Describe your mobile engineering opportunity or project..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btn-submit-contact">
+                        <i class="fa-solid fa-paper-plane"></i> TRANSMIT SIGNAL NOW
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Abdulrahman Allam · Engineered with Nord Color System & Three.js</p>
+    </footer>
+
+    <!-- ─────────────────────────────────────────────────────────────────────────────
+         TOGGLEABLE 3D SPACE FLIGHT GAME OVERLAY
+         ───────────────────────────────────────────────────────────────────────────── -->
+    <div id="game-mode-container">
+        <!-- 3D Canvas Background -->
+        <canvas id="webgl-canvas"></canvas>
+
+        <!-- Cockpit HUD Overlay -->
+        <div id="hud-overlay" class="hud-container">
+            <header class="hud-header">
+                <div class="hud-brand">
+                    <span class="callsign-badge"><i class="fa-solid fa-plane-up"></i> STARFIGHTER-01</span>
+                    <a href="#" class="logo-link">allam<span>.dev</span></a>
+                </div>
+
+                <nav class="hud-warp-nav">
+                    <button class="warp-btn active" data-station="command"><i class="fa-solid fa-compass"></i>
+                        Command</button>
+                    <button class="warp-btn" data-station="skills"><i class="fa-solid fa-microchip"></i> Skills</button>
+                    <button class="warp-btn" data-station="hangar"><i class="fa-solid fa-rocket"></i> Hangar</button>
+                    <button class="warp-btn" data-station="timeline"><i class="fa-solid fa-timeline"></i>
+                        Experience</button>
+                    <button class="warp-btn" data-station="signal"><i class="fa-solid fa-satellite-dish"></i>
+                        Contact</button>
+                </nav>
+
+                <div class="hud-actions">
+                    <button class="btn-exit-game" id="btn-exit-3d">
+                        <i class="fa-solid fa-xmark"></i> Exit 3D Flight
+                    </button>
+                </div>
+            </header>
+
+            <!-- Radar Minimap -->
+            <div class="hud-radar">
+                <span class="radar-title">SPATIAL RADAR</span>
+                <div class="radar-scope">
+                    <div class="radar-player-dot"></div>
+                    <div id="radar-blips"></div>
+                </div>
+            </div>
+
+            <!-- Telemetry -->
+            <div class="hud-telemetry">
+                <div class="telemetry-panel">
+                    <span class="telemetry-label">SPEED VELOCITY</span>
+                    <span class="telemetry-value" id="hud-speed">0 <small>KM/S</small></span>
+                    <div class="speed-bar-container">
+                        <div class="speed-bar-fill" id="speed-bar-fill"></div>
+                    </div>
+                </div>
+                <div class="telemetry-panel">
+                    <span class="telemetry-label">NEAREST ORBITAL PLANET</span>
+                    <span class="telemetry-value" id="hud-target-name">COMMAND HUB</span>
+                </div>
+            </div>
+
+            <!-- Proximity Docking Prompt -->
+            <div class="docking-prompt" id="docking-prompt">
+                <div class="prompt-content">
+                    <button class="btn-dock" id="btn-dock-trigger">DOCK & ACCESS DATA</button>
+                </div>
+            </div>
+
+            <!-- Crosshair -->
+            <div class="flight-crosshair">
+                <div class="crosshair-ring"></div>
+                <div class="crosshair-dot"></div>
+            </div>
+
+            <!-- Joystick & Elevation -->
+            <div class="on-screen-flight-controls">
+                <div class="joystick-container">
+                    <div class="joystick-base" id="joystick-base">
+                        <div class="joystick-ball" id="joystick-ball"><i class="fa-solid fa-gamepad"></i></div>
+                    </div>
+                </div>
+                <div class="elevation-controls">
+                    <button class="axis-btn"><i class="fa-solid fa-angle-up"></i></button>
+                    <button class="axis-btn"><i class="fa-solid fa-angle-down"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Modals Overlay -->
+        <div class="station-modal-overlay" id="station-modal-overlay">
+            <div class="station-modal-window">
+                <button class="modal-close-btn" id="station-modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="station-modal-content" id="modal-station-command">
+                    <h2>Command Hub</h2>
+                    <p>Abdulrahman Allam · Mobile Software Engineer</p>
+                </div>
+                <div class="station-modal-content" id="modal-station-skills">
+                    <h2>Technical Matrix</h2>
+                    <p>Flutter, Dart, Native Android, BLE, Supabase, Firebase</p>
+                </div>
+                <div class="station-modal-content" id="modal-station-hangar">
+                    <h2>Production App Hangar</h2>
+                    <p>7 Featured iOS & Android Apps</p>
+                </div>
+                <div class="station-modal-content" id="modal-station-timeline">
+                    <h2>Work Experience</h2>
+                    <p>ARU Group & ELARABY Group</p>
+                </div>
+                <div class="station-modal-content" id="modal-station-signal">
+                    <h2>Contact Signal</h2>
+                    <p>abdelrhmnallam@gmail.com</p>
                 </div>
             </div>
         </div>
@@ -610,7 +681,10 @@
         <span id="toast-message">Copied to clipboard</span>
     </div>
 
-    <!-- JavaScript Application Logic -->
-    <script src="app.js"></script>
+    <!-- Modular JS Application Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/portfolio.js"></script>
+    <script src="js/space-game.js"></script>
 </body>
+
 </html>

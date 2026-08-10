@@ -1,0 +1,442 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   3D GAME MODE HUD & OVERLAY STYLES (hud-3d.css)
+   Cockpit HUD, WebGL Canvas, Telemetry & Modals
+   ───────────────────────────────────────────────────────────────────────────── */
+
+#game-mode-container {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    background: #1e222a;
+}
+
+#game-mode-container.active {
+    display: block;
+}
+
+/* 3D WebGL Canvas */
+#webgl-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    display: block;
+}
+
+/* HUD Overlay */
+.hud-container {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+}
+
+.hud-container * {
+    pointer-events: auto;
+}
+
+.hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-glass);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.callsign-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: rgba(136, 192, 208, 0.15);
+    color: var(--accent-primary);
+    border: 1px solid rgba(136, 192, 208, 0.35);
+}
+
+.btn-exit-game {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-full);
+    background: var(--accent-red);
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(191, 97, 106, 0.4);
+    transition: var(--transition-fast);
+}
+
+.btn-exit-game:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(191, 97, 106, 0.6);
+}
+
+.hud-warp-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+}
+
+.warp-btn {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-fast);
+}
+
+.warp-btn:hover {
+    background: rgba(136, 192, 208, 0.18);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+}
+
+.warp-btn.active {
+    background: var(--accent-primary);
+    color: #2e3440;
+    font-weight: 700;
+}
+
+/* Telemetry Bar */
+.hud-telemetry {
+    position: absolute;
+    top: 5rem;
+    left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    z-index: 10;
+}
+
+.telemetry-panel {
+    background: var(--bg-glass);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 1rem;
+    backdrop-filter: blur(12px);
+    width: 220px;
+}
+
+.telemetry-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    display: block;
+}
+
+.telemetry-value {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.speed-bar-container {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-top: 0.35rem;
+    overflow: hidden;
+}
+
+.speed-bar-fill {
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-orange));
+}
+
+/* Radar Minimap */
+.hud-radar {
+    position: absolute;
+    top: 5rem;
+    right: 1.5rem;
+    width: 140px;
+    background: var(--bg-glass);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+    backdrop-filter: blur(12px);
+    z-index: 10;
+}
+
+.radar-title {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-align: center;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.radar-scope {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: rgba(136, 192, 208, 0.05);
+    border: 1px solid rgba(136, 192, 208, 0.3);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.radar-player-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px var(--accent-primary);
+}
+
+.radar-blip {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Flight Crosshair */
+.flight-crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.crosshair-ring {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(136, 192, 208, 0.45);
+    border-radius: 50%;
+    position: relative;
+}
+
+.crosshair-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Proximity Docking Prompt */
+.docking-prompt {
+    position: absolute;
+    bottom: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-normal);
+    z-index: 100;
+}
+
+.docking-prompt.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.prompt-content {
+    background: rgba(46, 52, 64, 0.92);
+    border: 1px solid var(--accent-orange);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.75rem;
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 0 30px rgba(208, 135, 112, 0.4);
+}
+
+.btn-dock {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--accent-orange);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(208, 135, 112, 0.6);
+}
+
+/* On-Screen Joystick & Elevation */
+.on-screen-flight-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.on-screen-flight-controls * {
+    pointer-events: auto;
+}
+
+.joystick-container {
+    background: rgba(46, 52, 64, 0.85);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    backdrop-filter: blur(16px);
+}
+
+.joystick-base {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(136, 192, 208, 0.1) 0%, rgba(46, 52, 64, 0.95) 70%);
+    border: 2px solid rgba(136, 192, 208, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    cursor: grab;
+}
+
+.joystick-ball {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #88c0d0, #81a1c1 60%, #5e81ac);
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.elevation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: rgba(46, 52, 64, 0.85);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 0.6rem;
+    backdrop-filter: blur(12px);
+}
+
+.axis-btn {
+    width: 60px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Modals Overlay */
+.station-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(30, 34, 42, 0.88);
+    backdrop-filter: blur(25px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-normal);
+}
+
+.station-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.station-modal-window {
+    width: 100%;
+    max-width: 960px;
+    max-height: 88vh;
+    background: rgba(46, 52, 64, 0.96);
+    border: 1px solid var(--card-border-hover);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow-y: auto;
+    padding: 2.25rem;
+    color: #eceff4;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.station-modal-content {
+    display: none;
+}
+
+.station-modal-content.active {
+    display: block;
+}
