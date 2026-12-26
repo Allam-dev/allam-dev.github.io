@@ -1,0 +1,134 @@
+[
+  {
+    "id": "medly",
+    "name": "Medly",
+    "category": "Medical EdTech",
+    "platform": "iOS · Android",
+    "summary": "A high-performance medical learning platform unifying structured lectures, notes, summaries, and video modules into one streamlined academic workspace.",
+    "highlights": [
+      "Modular content architecture organized by academic year, semester, and subject",
+      "Fast, reliable streaming for video lectures, PDF notes, and quizzes",
+      "Engineered to support large student cohorts with smooth mobile navigation"
+    ],
+    "image": "/images/medly.webp",
+    "links": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=medly.allam.labs&hl=en_US",
+      "appStore": "https://apps.apple.com/eg/app/medly-platform/id6828496240"
+    }
+  },
+  {
+    "id": "black-white-cafe",
+    "name": "Black&White Cafe",
+    "category": "F&B Ordering & Admin",
+    "platform": "iOS · Admin Web",
+    "summary": "An end-to-end food and beverage ordering platform pairing a fast mobile storefront with a centralized product, receipt, and order management dashboard.",
+    "highlights": [
+      "Filterable catalog with delivery/pickup flows and payment receipt uploads",
+      "Real-time order status tracking, history, and post-delivery ratings",
+      "Unified mobile + web admin architecture built for high-volume daily orders"
+    ],
+    "image": "/images/cafe.webp",
+    "links": {
+      "appStore": "https://apps.apple.com/eg/app/black-white-cafe/id6798566092",
+      "video": "https://drive.google.com/file/d/1O_8upya0xfZFe4OprPCxJPqaM1lZNDWs/view"
+    }
+  },
+  {
+    "id": "in-deal",
+    "name": "In-Deal",
+    "category": "B2B Trade Marketplace",
+    "platform": "Web · B2B Platform",
+    "summary": "A structured B2B marketplace connecting verified manufacturers, exporters, importers, distributors, and retailers through RFQs, commercial offers, and real-time trade.",
+    "highlights": [
+      "Verified company portfolios with certifications, production strategy, and deal history",
+      "InSupply & InDemand matching covering MOQ, Incoterms (EXW/FOB/CIF/DDP), and technical specs",
+      "Real-time B2B live chat, quotation workflows, and offer status management"
+    ],
+    "image": "/images/indeal.webp",
+    "links": {
+      "website": "https://indealeg.com/"
+    }
+  },
+  {
+    "id": "lumify-academy",
+    "name": "Lumify Academy",
+    "category": "EdTech & Corporate Training",
+    "platform": "Web · LMS Platform",
+    "summary": "An interactive learning and corporate training platform combining skill-based courses, scheduled live cohorts, seat booking, and recorded session libraries.",
+    "highlights": [
+      "Course & corporate training catalog with skill outcomes, ratings, and instructor profiles",
+      "Cohort round scheduling, seat reservation, receipt/online payment, and booking approvals",
+      "Live session access, recorded session archive, and cohort community chat"
+    ],
+    "image": "/images/lumify.webp",
+    "links": {
+      "website": "https://lumifyacademy.com"
+    }
+  },
+  {
+    "id": "aru-smart",
+    "name": "ARU Smart",
+    "category": "Smart Home & IoT",
+    "platform": "Android · IoT",
+    "summary": "A centralized smart-home IoT platform enabling multi-home device provisioning over Wi-Fi and Bluetooth, role-based access, and automated schedules.",
+    "highlights": [
+      "Real-time control of switches, dimmers, and sensors across multiple homes and rooms",
+      "Automated multi-device scenes, recurring schedules, and instant sensor alerts",
+      "Role-based household permissions (Owner, Admin, Member, Viewer) & OTP auth"
+    ],
+    "image": "/images/aru.webp",
+    "links": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.arugroups.smartHome&hl=en"
+    }
+  },
+  {
+    "id": "loop-market",
+    "name": "Loop Market",
+    "category": "Peer Marketplace",
+    "platform": "iOS · Real-Time Chat",
+    "summary": "A moderated community marketplace engineered for fast product discovery, verified user accounts, and real-time buyer-seller messaging.",
+    "highlights": [
+      "Phone-verified onboarding with structured multi-category ad publishing",
+      "Multi-facet search filtering across category, location, price range, and ratings",
+      "Real-time chat, community review system, and admin moderation controls"
+    ],
+    "image": "/images/loop.webp",
+    "links": {
+      "appStore": "https://apps.apple.com/eg/app/loop-market/id6779143704",
+      "video": "https://drive.google.com/file/d/12KTgJw7n60Y09BFUGwDSWmcCUeWNIvvI/view"
+    }
+  },
+  {
+    "id": "commute-travel",
+    "name": "Commute Travel",
+    "category": "Smart Ride Sharing",
+    "platform": "iOS · Mobility",
+    "summary": "A dual-sided intercity ride-sharing platform connecting verified drivers and passengers with real-time booking approvals, safety workflows, and admin oversight.",
+    "highlights": [
+      "Passenger search and sorting by price, driver rating, and vehicle rating",
+      "Driver trip scheduling, license/vehicle verification, and seat request management",
+      "OTP verification, emergency trip support, and live push notifications"
+    ],
+    "image": "/images/commute.webp",
+    "links": {
+      "appStore": "https://apps.apple.com/eg/app/commute-travel/id6783740562",
+      "video": "https://drive.google.com/file/d/1D8008ZMlDUAdkiGZXSrw0sJsVOyFX_oI/view"
+    }
+  },
+  {
+    "id": "tahfez",
+    "name": "Tahfez",
+    "category": "Audio & Memorization",
+    "platform": "Android · Offline Audio",
+    "summary": "A free, ad-free Quran memorization companion engineered around precision verse and surah repetition, offline reciter caching, and background playback.",
+    "highlights": [
+      "High-precision repetition engine for verse, section, and surah loops",
+      "Multi-reciter audio downloads with offline listening and lock-screen controls",
+      "Calm, distraction-free interface with adaptive light and dark themes"
+    ],
+    "image": "/images/tahfez.webp",
+    "links": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=tahfez.allam.labs"
+    }
+  }
+]
